@@ -4,13 +4,13 @@ FROM python:3.11-slim
 WORKDIR /app
 
 # copy requirements first (better layer caching)
-COPY requirements.txt .
+COPY lassa_deploy/requirements.txt .
 
 # install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# copy rest of the project
-COPY . .
+# copy everything inside lassa_deploy
+COPY lassa_deploy/ .
 
 # set environment variable
 ENV ARTIFACTS_DIR=/app
