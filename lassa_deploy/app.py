@@ -30,8 +30,8 @@ def predict(body: TweetIn):
     return {
         "is_relevant": bool(to_python(result["is_relevant"])),
         "score": float(to_python(result["score"])) if result.get("score") is not None else None,
-        "location": str(to_python(result["location"])) if result.get("location") else None,
-        "label": str(to_python(result["label"])) if result.get("label") else None,
+        "location": str(to_python(result["location"])) if result.get("location") else 0,
+        "label": str(to_python(result["label"])) if result.get("label") else 0,
     }
 
 @app.post("/predict/batch")
@@ -43,7 +43,7 @@ def predict_batch(body: BatchIn):
         outputs.append({
             "is_relevant": bool(to_python(r["is_relevant"])),
             "score": float(to_python(r["score"])) if r.get("score") is not None else None,
-            "location": str(to_python(r["location"])) if r.get("location") else None,
+            "location": str(to_python(r["location"])) if r.get("location") else 0,
             "label": str(to_python(r["label"])) if r.get("label") else 0,
         })
     return {"results": outputs}
