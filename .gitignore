@@ -1,0 +1,17 @@
+#virtual environments and secrets
+venv/
+.venv/
+env/
+.env
+
+#python bytcode/cache
+__pycache__/
+*.pyc
+
+#jupyter
+.ipynb_checkpoints/
+
+#os/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
