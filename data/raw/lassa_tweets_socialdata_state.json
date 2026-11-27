@@ -1,0 +1,335 @@
+{
+ "query": "(lassafever OR \"zazzabin lassa\" OR \"iba lassa\" OR (lassa (fever OR virus OR ncdc OR outbreak OR rat OR rats OR rodent OR rodents OR cases OR deaths OR suspected OR confirmed OR ribavirin))) -filter:retweets",
+ "billed_tweets": 8015,
+ "windows": {
+  "2025-01": {
+   "done": true,
+   "billed": 139,
+   "saved": 139,
+   "max_id": "1874269662969548946",
+   "cursor": null
+  },
+  "2026-11": {
+   "done": true,
+   "billed": 124,
+   "saved": 105,
+   "max_id": "2116869526042058812",
+   "cursor": null
+  },
+  "2026-10": {
+   "done": true,
+   "billed": 209,
+   "saved": 121,
+   "max_id": "2105462177926922449",
+   "cursor": null
+  },
+  "2026-09": {
+   "done": true,
+   "billed": 152,
+   "saved": 67,
+   "max_id": "2094713614628237551",
+   "cursor": null
+  },
+  "2026-08": {
+   "done": true,
+   "billed": 122,
+   "saved": 81,
+   "max_id": "2083346392215322991",
+   "cursor": null
+  },
+  "2026-07": {
+   "done": true,
+   "billed": 149,
+   "saved": 134,
+   "max_id": "2072164650393715012",
+   "cursor": null
+  },
+  "2026-06": {
+   "done": true,
+   "billed": 235,
+   "saved": 232,
+   "max_id": "2061303775868973197",
+   "cursor": null
+  },
+  "2026-05": {
+   "done": true,
+   "billed": 164,
+   "saved": 162,
+   "max_id": "2050131173859299346",
+   "cursor": null
+  },
+  "2026-04": {
+   "done": true,
+   "billed": 321,
+   "saved": 311,
+   "max_id": "2039174811981586540",
+   "cursor": null
+  },
+  "2026-03": {
+   "done": true,
+   "billed": 300,
+   "saved": 280,
+   "max_id": "2027965683024195686",
+   "cursor": null
+  },
+  "2026-02": {
+   "done": true,
+   "billed": 475,
+   "saved": 416,
+   "max_id": "2017751674090099131",
+   "cursor": null
+  },
+  "2026-01": {
+   "done": true,
+   "billed": 111,
+   "saved": 111,
+   "max_id": "2006799238127300696",
+   "cursor": null
+  },
+  "2025-12": {
+   "done": true,
+   "billed": 73,
+   "saved": 71,
+   "max_id": "1995529829844660483",
+   "cursor": null
+  },
+  "2025-11": {
+   "done": true,
+   "billed": 130,
+   "saved": 89,
+   "max_id": "1984551132727840797",
+   "cursor": null
+  },
+  "2025-10": {
+   "done": true,
+   "billed": 102,
+   "saved": 62,
+   "max_id": "1973208808773328896",
+   "cursor": null
+  },
+  "2025-09": {
+   "done": true,
+   "billed": 239,
+   "saved": 197,
+   "max_id": "1962569807112327315",
+   "cursor": null
+  },
+  "2025-08": {
+   "done": true,
+   "billed": 214,
+   "saved": 214,
+   "max_id": "1951074391191605585",
+   "cursor": null
+  },
+  "2025-07": {
+   "done": true,
+   "billed": 164,
+   "saved": 164,
+   "max_id": "1939975070178291907",
+   "cursor": null
+  },
+  "2025-06": {
+   "done": true,
+   "billed": 198,
+   "saved": 197,
+   "max_id": "1929105593370894670",
+   "cursor": null
+  },
+  "2025-05": {
+   "done": true,
+   "billed": 204,
+   "saved": 203,
+   "max_id": "1917787611047027117",
+   "cursor": null
+  },
+  "2025-04": {
+   "done": true,
+   "billed": 135,
+   "saved": 135,
+   "max_id": "1906876372498391053",
+   "cursor": null
+  },
+  "2025-03": {
+   "done": true,
+   "billed": 291,
+   "saved": 291,
+   "max_id": "1895760951372066989",
+   "cursor": null
+  },
+  "2025-02": {
+   "done": true,
+   "billed": 160,
+   "saved": 160,
+   "max_id": null,
+   "cursor": "DAADDAABCgABGk6Bk04bYd0KAAIaK3014BdRQwAIAAIAAAACCAADAAAAAAgABAAAAAcKAAUdgkJF6wAnEAoABh2CQkXq_seACwAHAAADvEFBQUFBQzZOc3dnQUFBQ2dBQUFBQUFBQUZYd0FBQUFIQUFBQVZqVkFGRWdBZ0NEZ2lHSUNFQVlnbW9NQlJBQUtVSUFBSUlJRVJBQUFBS2dFQW1ScmFaUklBQWdFZ0VCQTRnQVJBSUFBQ0NRRWdJR0VBR0RBQUFBSUFBUUFBQXdRQkFRb0ZBd1lRUUtnQUFRQUFBQUVBd2dFRWd4QlJFU0VnSWdJQUJDeUVnRUFFQUNCQUFnQ0FFZUZBS0FBb0FBQ0FNZ0tJQUFJQUlBQ0NBQ0FKQUFCZ0F3SkFJQXdCSmdHQU1BQUNoQmlFNEVCRnlDQWlBQXdVQUJEaFFFQWlBQUJBZ0FBQUFRQUFXQUJNQVFKOGdFbEFFb0dwTU9RZ0VRb0J1Y0FBREFRSUFJQUFBbXBwSUdDQkVBZ0FFSXNzQklnSVFpQUkyQUNJcVF3a0FvNkFRQUJSZ1NFQVNBZ0FBQmdzUUlRSWhBSUNnQkFCNkpBQVZnQWdrSVFBQUFDQWlSUUVTR3Boa0FnVEFBRUFJQVFCQVJBQVZEQ1NCSUdDUVFFSWtCaEF3QkFBQXdBbEVBYUFOS0FXZ0lBQUJFUUVpSVFEQVVHSEFBUUtwQUFDUW9JQ0lDWUFBREVBRUFjVUFnUUloQXNBWUVBU0NBQUVKZ1VBRUFFQUNnRkZpZ0JDTkFRQUlSQkFJQ1lRUUNoR0NrRGxBQUFBaUVZQUFJQVJJaU5RUUFFV2lJQUFBQUFBQXBCQUZNZ0lDQmdDR0F5RWdVRU5BQlNna0FCQUlFeGpBSUNBQWdVeEVDZ0JBQkJBQVFTRUtBZ0NBQURBQ0JBQVFvaXBJRXNZRVNvQW9BQUVBd1F3VFFRRUNPQWlnSUNJTkJFZ0E0RUFHUUNBT2lBQUFBRlFZUUFESUFBZ1VEVUFEeUFBc1FNQUJ3QVFBRVVISUVBQUVFMGdBZ0RBT0JJMEFnbnhFUWdCQUFDQUVBSUx5b0JRQUlJQURBQUVRQUFBSEFJSUFBUUJnQVJKS0RJUkZnQUFJQlFBVWdJQUNKa0JBQnFJREFwREJBSVVBUWV3VWlBRkFUd2hBQ0dBeUdDQVFJSXdZQUFIQVNnQUFnRUJCRUVBSmdDUWxKSUVnQkxzQlNCQWdVS0FJQlFBQkdRYnhCQUtMQkFGR0FnQWdFbEJLQUlZQUFnaVZnSUFRZUFBQVFRd2dBWkVJQUFBQkVnQUFpaEFFU0FnRVNBQUlBQXdjSUFpQ2dGQmpJRGdCQUlnRUJnQ0FBRUFRQUFCSUk9AAA"
+  },
+  "2024-12": {
+   "done": true,
+   "billed": 149,
+   "saved": 149,
+   "max_id": "1863478204369162434",
+   "cursor": null
+  },
+  "2024-11": {
+   "done": true,
+   "billed": 138,
+   "saved": 138,
+   "max_id": "1852271687540126164",
+   "cursor": null
+  },
+  "2024-10": {
+   "done": true,
+   "billed": 248,
+   "saved": 248,
+   "max_id": "1841100908928639012",
+   "cursor": null
+  },
+  "2024-09": {
+   "done": true,
+   "billed": 79,
+   "saved": 79,
+   "max_id": "1830539961117913392",
+   "cursor": null
+  },
+  "2024-08": {
+   "done": true,
+   "billed": 56,
+   "saved": 56,
+   "max_id": "1818975010326798519",
+   "cursor": null
+  },
+  "2024-07": {
+   "done": true,
+   "billed": 71,
+   "saved": 71,
+   "max_id": "1807908059617911106",
+   "cursor": null
+  },
+  "2024-06": {
+   "done": true,
+   "billed": 108,
+   "saved": 108,
+   "max_id": "1797052443894620342",
+   "cursor": null
+  },
+  "2024-05": {
+   "done": true,
+   "billed": 151,
+   "saved": 151,
+   "max_id": "1785618138341552486",
+   "cursor": null
+  },
+  "2024-04": {
+   "done": true,
+   "billed": 110,
+   "saved": 110,
+   "max_id": "1774699915286872491",
+   "cursor": null
+  },
+  "2024-03": {
+   "done": true,
+   "billed": 217,
+   "saved": 217,
+   "max_id": "1763359741135519781",
+   "cursor": null
+  },
+  "2024-02": {
+   "done": true,
+   "billed": 410,
+   "saved": 410,
+   "max_id": "1754427230007005563",
+   "cursor": null
+  },
+  "2024-01": {
+   "done": true,
+   "billed": 141,
+   "saved": 141,
+   "max_id": "1741814272810967240",
+   "cursor": null
+  },
+  "2023-12": {
+   "done": true,
+   "billed": 107,
+   "saved": 107,
+   "max_id": "1730500374233006578",
+   "cursor": null
+  },
+  "2023-11": {
+   "done": true,
+   "billed": 55,
+   "saved": 55,
+   "max_id": "1719578425806258175",
+   "cursor": null
+  },
+  "2023-10": {
+   "done": true,
+   "billed": 107,
+   "saved": 107,
+   "max_id": "1708761953101844543",
+   "cursor": null
+  },
+  "2023-09": {
+   "done": true,
+   "billed": 84,
+   "saved": 84,
+   "max_id": "1697511095693357516",
+   "cursor": null
+  },
+  "2023-08": {
+   "done": true,
+   "billed": 52,
+   "saved": 52,
+   "max_id": "1686253866159931391",
+   "cursor": null
+  },
+  "2023-07": {
+   "done": true,
+   "billed": 75,
+   "saved": 75,
+   "max_id": "1675781171287064576",
+   "cursor": null
+  },
+  "2023-06": {
+   "done": true,
+   "billed": 81,
+   "saved": 81,
+   "max_id": "1664188725629255680",
+   "cursor": null
+  },
+  "2023-05": {
+   "done": true,
+   "billed": 137,
+   "saved": 137,
+   "max_id": "1652965018910990335",
+   "cursor": null
+  },
+  "2023-04": {
+   "done": true,
+   "billed": 159,
+   "saved": 159,
+   "max_id": "1642065628810088448",
+   "cursor": null
+  },
+  "2023-03": {
+   "done": true,
+   "billed": 316,
+   "saved": 316,
+   "max_id": "1630745700018552831",
+   "cursor": null
+  },
+  "2023-02": {
+   "done": true,
+   "billed": 273,
+   "saved": 273,
+   "max_id": "1620691241716576256",
+   "cursor": null
+  },
+  "2023-01": {
+   "done": true,
+   "billed": 280,
+   "saved": 280,
+   "max_id": null,
+   "cursor": "DAADDAABCgABFn1r0jgaQAEKAAIWV3mvFNeQAAAIAAIAAAACCAADAAAAAAgABAAAAA0KAAUdgkSNjIAnEAoABh2CRI2Mfd0gCwAHAAADvEFBQUFBQzZOc3dnQUFBRVlBQUFBQUFBQUZYd0FBQUFIQUFBQVZnV0VoRU93R0VDT0lSZUZnRUFnaVV5TXhFSTRTQ0FzRUJ1Tkl3aEFvQUZCU0pHRUNDQ0JJRWpoTkFtUURpQ0dBY1hnRkFCcGVncVFwQkFKQVVSSUNFSFVKSEtJSlFYT0FKQUFBUUxRTEFHUXNBcEF3RVNNS2dRZFEwQmFBb1JzREFBaFdMckFJQVFTQkNrbWRTZlRHWUdDRmtGaWJZZVFDQ2t5RDRoRUFPZ0NBRUJHRExFd0Q0Rk9vRFFTQVlxSllIMURFQXRnSzBFMFhza0FBcWhoa0VFb0NrUXdGaVFDcTVrc0FjeEtDQVZEMFVJWUVzQ21nQUFBUUNSRXFJRnFxQ3hIQ2xFa0Fla01YUWdBRUVKNGlOWWxBR2dRRUpEQWdDeWhBSm9VQ0x4d0R3UUJZbFEwUCtFa3FOSmhLTUpvR3ptQm9vdVFLQjlCQnJnV0xJS0U0QXdJTVFBRUFTdUEvZ2ZRUUFBQ1lBRUZoR3hBbVNJS2h4TUJ3V0NCaGQ2QkpCY0VZQ0FaSVYwQlJnQkFLSUVVTEV3WUkwZ1JBWlFWUTRJQllEVVNFRWl3a01VSVFQcDRCUUFERkpCa0NrY0RaUUFJYUVraExDaFFGVkR3aENBZ2lBREJRaUVBaWhpVEFKaTlpS0NoUlBBUUFKREJPRmtKZ3BDQm1KYlBtR3FpR0tPNllFSmJCbEFVQUZRTVJDS0trNEtZbEFUR0VCQXpnd1dpSmVVVm8xQ2dDenFvUUNIQWlBTnhsQVdNRVJNQVFtS01CaWlRUUV5RUpoSVBxUUJFTUVQYURBeXc4VTFnUUt0Qkl3Q0V4Q1RvR2dBQ0NPRWNJQUJCS1JGRVVDUVF3Q21QVVNTZ0hNRWdCREhLR2NsZ0FOQVFBa0FGSE5ZU0FFQTRxbkFFWUVMQ01RWlFXRWxpbEI1b0N5UUFKUVV4SWlJTVNVQzVBSUhGRlVBZzVoSGN4ak5YSkNnMVNrQ0FGRmdaQUFBQlJBRWFBQVFsWlRTQ0JUVklnZ0FYQ3N3QStKa2lZSVFoS3R3eXZ3dHdCQ2dBQUJGTUVCSmdCVEFJZ1FhNFFBQkFrd3VRUUZLRVJkalVtZ0hnczRCb1FURWt4QW1nSmRJUm1Nd2NDQ2tBSUlkRUVDQkNnRkNPaEJNZ0V4RjRRVkFBVTRnUUFjUVFLQWhKQWdBRUEzc2dGOVdjMEFGQm9JcEVBYUUxQWtPVUFSREFjWEE9AgAIAQAA"
+  }
+ }
+}
