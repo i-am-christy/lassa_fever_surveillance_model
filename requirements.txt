@@ -1,0 +1,12 @@
+# Data collection, labeling and notebooks. The API has its own pinned list in deploy/requirements.txt.
+requests>=2.31
+python-dotenv>=1.0
+pandas>=2.0
+beautifulsoup4>=4.12
+feedparser>=6.0
+nltk>=3.9
+scikit-learn==1.7.1   # same version as deploy/, so exported models load in the API
+joblib>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0

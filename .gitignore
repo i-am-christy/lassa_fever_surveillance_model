@@ -11,6 +11,11 @@ __pycache__/
 #jupyter
 .ipynb_checkpoints/
 
+#generated outputs
+nltk_data/
+data/labeled/tweets_for_labeling.csv
+data/labeled/tweets_auto_labeled.csv
+
 #os/editor cruft
 .DS_Store
 Thumbs.db
