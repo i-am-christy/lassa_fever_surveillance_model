@@ -52,7 +52,8 @@ FIELDS = [
 ]
 
 SLEEP_SECONDS = 0.6  # API limit is 120 requests/minute
-MAX_RETRIES = 4
+MAX_RETRIES = 4       # for API errors (429/5xx)
+NETWORK_RETRIES = 13  # for connection/DNS failures: 15s, 30s, 45s, then 60s each, about 10 minutes
 
 
 class OutOfCredit(Exception):
@@ -96,14 +97,23 @@ def fetch(session, query, cursor):
     params = {"query": query, "type": "Latest"}
     if cursor:
         params["cursor"] = cursor
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    network_failures = 0
+    while attempt < MAX_RETRIES:
         time.sleep(SLEEP_SECONDS)
         try:
             r = session.get(API_URL, params=params, timeout=60)
         except requests.RequestException as e:
-            print(f"    network error ({e}), retrying")
-            time.sleep(10 * attempt)
+            # Connection drops can last minutes; wait them out (about 10 minutes in total)
+            # before stopping. These don't count against MAX_RETRIES for API errors.
+            network_failures += 1
+            if network_failures > NETWORK_RETRIES:
+                break
+            wait = min(15 * network_failures, 60)
+            print(f"    network error ({type(e).__name__}), retry {network_failures}/{NETWORK_RETRIES} in {wait}s")
+            time.sleep(wait)
             continue
+        attempt += 1
         if r.status_code == 200:
             return r.json()
         if r.status_code == 402:
