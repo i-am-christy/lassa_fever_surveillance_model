@@ -1,9 +1,21 @@
-import pandas as pd
-import re
+"""Rule-based weak labeling of tweets as relevant (1) or irrelevant (0) to Lassa fever.
 
-# --- Configuration ---
-input_csv_file = 'tweets_for_labeling.csv'
-output_csv_file = 'tweets_automatically_labeled.csv'
+Expects the columns id, text, lang and userLocation, and writes the input with an
+added auto_label column.
+
+Usage:
+    python src/labeling/automatic_labelling.py
+    python src/labeling/automatic_labelling.py --input path/to/tweets.csv --output path/to/out.csv
+"""
+import argparse
+import re
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_INPUT = ROOT / "data" / "labeled" / "tweets_labeled.csv"
+DEFAULT_OUTPUT = ROOT / "data" / "labeled" / "tweets_auto_labeled.csv"
 
 # Define strongly relevant keywords and phrases for relevance.
 # These are case-insensitive. Prioritize specific and unambiguous terms.
@@ -44,7 +56,8 @@ relevant_pattern = re.compile('|'.join(set(all_relevant_patterns_str)), re.IGNOR
 irrelevant_lassa_phrases = [
     r'lassa\s+sta', # Italian phrase "leave it"
     r'ma\s+lassa', # Italian "but leave"
-    r'lassa(?:[a-z]+)?\b(?![a-z]*\s*(?:fever|virus|case|outbreak|patient|diagnosis|treatment|vaccine))', # "Lassa" not followed by a core medical term]
+    r'lassa(?:[a-z]+)?\b(?![a-z]*\s*(?:fever|virus|case|outbreak|patient|diagnosis|treatment|vaccine))', # "Lassa" not followed by a core medical term
+]
 irrelevant_lassa_pattern = re.compile('|'.join(irrelevant_lassa_phrases), re.IGNORECASE)
 
 # --- Labeling Function ---
@@ -80,31 +93,30 @@ def label_tweet(row):
     return 0
 
 # --- Main Script ---
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = ap.parse_args()
+
+    df = pd.read_csv(args.input, dtype={"id": str})
+    print(f"Loaded {len(df)} tweets from {args.input}")
+
+    df["auto_label"] = df.apply(label_tweet, axis=1)
+
+    print("\nAuto-label distribution:")
+    print(df["auto_label"].value_counts())
+    if "label" in df:
+        agree = (df["auto_label"] == df["label"]).mean()
+        print(f"\nAgreement with existing manual labels: {agree:.1%}")
+    print("\nExamples of relevant (1) tweets:")
+    print(df[df["auto_label"] == 1][["id", "text", "lang", "userLocation"]].head(5))
+    print("\nExamples of irrelevant (0) tweets:")
+    print(df[df["auto_label"] == 0][["id", "text", "lang", "userLocation"]].head(5))
+
+    df.to_csv(args.output, index=False, encoding="utf-8")
+    print(f"\nSaved to {args.output}")
+
+
 if __name__ == "__main__":
-    try:
-        # Load the dataset
-        df = pd.read_csv(input_csv_file)
-        print(f"Loaded {len(df)} tweets from {input_csv_file}")
-
-        # Apply the labeling function to create the 'label' column
-        df['label'] = df.apply(label_tweet, axis=1)
-
-        # Display some statistics
-        print("\nLabel distribution:")
-        print(df['label'].value_counts())
-        print("\nExamples of Relevant (Label 1) tweets:")
-        # Displaying more columns for better context
-        print(df[df['label'] == 1][['id', 'text', 'lang', 'userLocation']].head(5))
-        print("\nExamples of Irrelevant (Label 0) tweets:")
-        # Displaying more columns for better context
-        print(df[df['label'] == 0][['id', 'text', 'lang', 'userLocation']].head(5))
-
-        # Save the labeled DataFrame to a new CSV file
-        df.to_csv(output_csv_file, index=False, encoding='utf-8')
-        print(f"\nAutomatically labeled data saved to {output_csv_file}")
-
-    except FileNotFoundError:
-        print(f"Error: The file '{input_csv_file}' was not found.")
-        print("Please ensure the CSV file is in the same directory as the script or provide the full path.")
-    except Exception as e:
-        print(f"An unexpected error occurred: {e}")
+    main()
