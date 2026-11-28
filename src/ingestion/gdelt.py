@@ -1,3 +1,4 @@
+"""Collect Lassa fever news articles from the GDELT DOC API into data/raw/gdelt/."""
 import json
 import datetime as dt
 import time

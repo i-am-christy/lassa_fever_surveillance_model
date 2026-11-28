@@ -1,3 +1,4 @@
+"""Scrape Lassa fever news from NCDC, WHO, NewsAPI and Google News RSS into data/raw/other_platforms_lassa_data.csv."""
 import os
 from pathlib import Path
 

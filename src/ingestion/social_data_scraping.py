@@ -38,11 +38,6 @@ QUERY = (
 
 OUT = ROOT / "data" / "raw" / "lassa_tweets_socialdata.csv"
 STATE = ROOT / "data" / "raw" / "lassa_tweets_socialdata_state.json"
-# Tweets already collected elsewhere. Their IDs are skipped when saving.
-KNOWN = [
-    (ROOT / "data" / "raw" / "lassa_fever_tweets_social_data.csv", "tweet_id"),
-    (ROOT / "data" / "labeled" / "tweets_for_labeling.csv", "id"),
-]
 
 FIELDS = [
     "tweet_id", "created_at", "text", "lang",
@@ -86,10 +81,9 @@ def save_state(state):
 
 def load_known_ids():
     ids = set()
-    for path, col in KNOWN + [(OUT, "tweet_id")]:
-        if path.exists():
-            with path.open(encoding="utf-8", newline="") as f:
-                ids.update(row[col] for row in csv.DictReader(f) if row.get(col))
+    if OUT.exists():
+        with OUT.open(encoding="utf-8", newline="") as f:
+            ids.update(row["tweet_id"] for row in csv.DictReader(f) if row.get("tweet_id"))
     return ids
 
 
