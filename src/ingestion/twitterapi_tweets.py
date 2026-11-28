@@ -1,5 +1,11 @@
-import requests
+"""Collect tweets from twitterapi.io advanced search (source of data/raw/twitterapi_tweets.json)."""
+import json
+import os
 import time
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
 from typing import List, Dict
 
 def fetch_all_tweets(query: str, api_key: str) -> List[Dict]:
@@ -87,14 +93,21 @@ def fetch_all_tweets(query: str, api_key: str) -> List[Dict]:
 
 # Example usage
 if __name__ == "__main__":
-    api_key = "***REMOVED***"
+    root = Path(__file__).resolve().parents[2]
+    load_dotenv(root / ".env")
+    api_key = os.environ.get("TWITTERAPI_IO_KEY")
+    if not api_key:
+        raise SystemExit(f"TWITTERAPI_IO_KEY not found. Add it to {root / '.env'}")
     query = "lassa fever Nigeria lang:en"
     
     tweets = fetch_all_tweets(query, api_key)
     
     print(f"Fetched {len(tweets)} unique tweets")
     
-    # Save to file
-    import json
-    with open('tweets_.json', 'w') as f:
-        json.dump(tweets, f, indent=2)
+    # Save to a new dated file so an earlier collection is never overwritten.
+    # Tweet IDs are kept as strings: converting them to numbers (e.g. via a CSV
+    # round trip in pandas) rounds off the last digits.
+    out = root / "data" / "raw" / f"twitterapi_tweets_{time.strftime('%Y%m%d')}.json"
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(tweets, f, ensure_ascii=False, indent=2)
+    print(f"Saved to {out}")

@@ -1,88 +1,104 @@
+# Lassa Fever Tweet Surveillance
 
-# Lassa Fever Tweet Surveillance – API Deployment
-
-This package wraps your trained notebook artifacts (`final_model.joblib`, `tfidf_vectorizer.joblib`)
-into a clean FastAPI service that:
-- Accepts a tweet string
-- Cleans and vectorizes text with the saved TF‑IDF
-- Predicts relevance with the saved classifier
-- If relevant, extracts a location using spaCy NER (GPE/LOC) with a Nigeria-specific fallback
-- Returns JSON suitable for a frontend
+Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and extracts the Nigerian location they mention. A TF-IDF + Random Forest classifier is served through a FastAPI service.
 
 ## Project layout
+
 ```
-lassa_deploy/
-├─ lassa_infer/
-│  ├─ __init__.py
-│  └─ model.py
-├─ app.py
-├─ requirements.txt
-└─ README.md
+data/
+  raw/                  collected data (one file per source)
+  labeled/              manually labeled tweets used for training
+src/
+  ingestion/            collection scripts, one per source
+  preprocessing/        shared text cleaning
+  labeling/             rule-based weak labeling
+notebooks/
+  preprocessing.ipynb   raw tweets -> English tweets ready for labeling
+  training.ipynb        EDA, model comparison, exports the model to deploy/
+deploy/                 FastAPI service, model artifacts, Dockerfile, render.yaml
 ```
 
-## Expected model artifacts
-Place your trained artifacts next to `app.py` (or set `ARTIFACTS_DIR`):
-- `final_model.joblib`
-- `tfidf_vectorizer.joblib`
+## Data
 
-You already have these in the notebook (`joblib.dump(final_model, "final_model.joblib")` and
-`joblib.dump(tfidf_vectorizer, "tfidf_vectorizer.joblib")`). Export them from your notebook into
-the same folder as `app.py` before running the API.
+| File | Contents |
+|---|---|
+| `data/raw/twitterapi_tweets.json` | 7,501 tweets (Apr–Aug 2025) from twitterapi.io; source of the labeled set |
+| `data/raw/lassa_tweets_socialdata.csv` | 21,334 tweets (Jan 2018–Nov 2026) from SocialData, retweets excluded |
+| `data/raw/lassa_tweets_socialdata_state.json` | Resume state for the SocialData collector |
+| `data/raw/newsapi_articles.jsonl` | News articles from NewsAPI |
+| `data/raw/other_platforms_lassa_data.csv` | Headlines from Google News RSS and NewsAPI |
+| `data/labeled/tweets_labeled.csv` | 1,710 English tweets labeled relevant (642) / irrelevant (1,068) |
 
-## Run locally
+Tweet IDs are stored as strings. Don't let pandas or Excel parse them as numbers: 19-digit IDs lose their last digits.
+
+## Setup
+
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-# If spaCy model doesn't auto-install, run:
-# python -m spacy download en_core_web_sm
-
-export ARTIFACTS_DIR=.
-uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-## Endpoints
-- `GET /health` → `{"status":"ok"}`
-- `POST /predict`
-  ```json
-  { "tweet": "Suspected Lassa fever case reported in Abakaliki, Ebonyi." }
-  ```
-  Response:
-  ```json
-  {
-    "is_relevant": true,
-    "score": 0.93,
-    "location": "Abakaliki",
-    "label": 1
-  }
-  ```
+API keys go in a `.env` file at the project root (gitignored):
 
-- `POST /predict/batch`
-  ```json
-  { "tweets": ["...", "..."] }
-  ```
-  Response:
-  ```json
-  { "results": [ {...}, {...} ] }
-  ```
-
-## Docker (optional)
 ```
-# Dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-ENV ARTIFACTS_DIR=/app
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-Build & run:
-```
-docker build -t lassa-api .
-docker run -p 8000:8000 -e ARTIFACTS_DIR=/app -v $(pwd):/app lassa-api
+SOCIALDATA_API_KEY=...
+NEWSAPI_KEY=...
+TWITTERAPI_IO_KEY=...
 ```
 
-## Notes
-- Location extraction uses spaCy NER first; if the model isn't available, it falls back to a
-  simple keyword matcher for Nigerian states (so you still get something reasonable).
-- `score` is populated when your classifier exposes `predict_proba`. If your model doesn't support
-  probabilities, the field may be `null`.
+## Collecting data
+
+Run from any directory; every script writes to `data/raw/`.
+
+```bash
+python src/ingestion/social_data_scraping.py --budget 5.00              # tweets, hard USD cap, resumable
+python src/ingestion/social_data_scraping.py --budget 5.00 --start 2018-01-01 --end 2023-01-01
+python src/ingestion/newsapi.py                                         # last ~28 days of news
+python src/ingestion/gdelt.py                                           # last ~90 days of news
+python src/ingestion/other_platforms.py                                 # NCDC, WHO, Google News
+python src/ingestion/twitterapi_tweets.py                               # twitterapi.io search
+```
+
+SocialData bills $0.0002 per returned tweet. The `--budget` cap counts all runs recorded in the state file.
+
+## Labeling and training
+
+```bash
+python src/labeling/automatic_labelling.py      # rule-based labels; reports agreement with manual labels
+```
+
+Open `notebooks/training.ipynb` from the `notebooks/` folder and run all cells. It reads `data/labeled/tweets_labeled.csv` and writes `final_model.joblib` and `tfidf_vectorizer.joblib` to `deploy/`.
+
+Current model, 30% held-out test set:
+
+| Model | Accuracy | ROC AUC |
+|---|---|---|
+| Random Forest (deployed) | 0.934 | 0.966 |
+| Logistic Regression | 0.936 | 0.963 |
+| Multinomial Naive Bayes | 0.934 | 0.953 |
+
+If you change the text cleaning in `training.ipynb`, change `preprocess_text` in `deploy/lassa_infer/model.py` to match. The saved vectorizer only works on text cleaned the same way.
+
+## API
+
+```bash
+cd deploy
+pip install -r requirements.txt
+python -m nltk.downloader stopwords punkt punkt_tab
+uvicorn app:app --port 8000
+```
+
+| Endpoint | Body | Response |
+|---|---|---|
+| `GET /health` | | `{"status": "ok"}` |
+| `POST /predict` | `{"tweet": "NCDC confirms 12 Lassa fever deaths in Bauchi"}` | `{"is_relevant": true, "location": "Bauchi"}` |
+| `POST /predict/batch` | `{"tweets": ["...", "..."]}` | `{"results": [{...}, {...}]}` |
+
+`location` is set only for relevant tweets. It comes from spaCy NER (GPE/LOC), with a fallback list of Nigerian states.
+
+### Deploying
+
+- **Docker:** `docker build -t lassa-api deploy && docker run -p 8000:8000 lassa-api`
+- **Render:** `deploy/render.yaml` defines the service (root directory `deploy`, health check `/health`).
+
+`deploy/requirements.txt` is pinned: scikit-learn must stay at 1.7.1 to load the saved model, and numpy below 2 for spaCy 3.7.

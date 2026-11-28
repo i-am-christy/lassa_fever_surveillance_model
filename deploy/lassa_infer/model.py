@@ -1,10 +1,12 @@
-
 import os
 import re
-import math
-from typing import Optional, Dict, Any, Tuple
+import string
+from typing import Optional, Dict, Any
 
 import joblib
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
 
 # Optional NLP dependencies are loaded lazily
 try:
@@ -31,28 +33,41 @@ def _maybe_load_spacy():
             _HAS_SPACY = False
     return _HAS_SPACY
 
-_URL_RE = re.compile(r"https?://\S+|www\.\S+", re.I)
-_MENTION_RE = re.compile(r"@\w+")
-_HASHTAG_RE = re.compile(r"#(\w+)")
-_NONALPHA_RE = re.compile(r"[^a-z\s]")
+def _ensure_nltk_data():
+    """Download the NLTK data used by preprocess_text if the build step didn't."""
+    for resource, pkg in [("corpora/stopwords", "stopwords"),
+                          ("tokenizers/punkt", "punkt"),
+                          ("tokenizers/punkt_tab", "punkt_tab")]:
+        try:
+            nltk.data.find(resource)
+        except LookupError:
+            nltk.download(pkg, quiet=True)
+
+
+_ensure_nltk_data()
+
+# Must match preprocess_text in notebooks/training.ipynb exactly: the saved
+# vectorizer was fitted on text cleaned this way.
+_KEEP_WORDS = {"i", "dont", "don't", "not", "no", "cases", "deaths", "outbreak", "fever", "virus", "health"}
+_STOP_WORDS = set(stopwords.words("english")) - _KEEP_WORDS
+_PUNCT_TABLE = str.maketrans("", "", string.punctuation)
+_URL_RE = re.compile(r"https?://\S+|www\.\S+")
+_MENTION_RE = re.compile(r"@\S+")
+_NON_ASCII_RE = re.compile(r"[^\x00-\x7F]+")
 _SPACES_RE = re.compile(r"\s+")
 
+
 def preprocess_text(text: str) -> str:
-    """Reasonable tweet cleaner aligned with common notebook hygiene:
-    - lowercase, strip urls/mentions
-    - turn hashtags '#LassaFever' -> 'lassafever'
-    - keep letters and spaces only
-    - collapse repeated spaces
-    """
+    """Lowercase, strip URLs/mentions/non-ASCII, tokenize, drop punctuation and stopwords."""
     if not isinstance(text, str):
         return ""
-    t = text.strip().lower()
+    t = text.lower()
     t = _URL_RE.sub(" ", t)
     t = _MENTION_RE.sub(" ", t)
-    t = _HASHTAG_RE.sub(lambda m: " " + m.group(1).lower() + " ", t)
-    t = _NONALPHA_RE.sub(" ", t)
+    t = _NON_ASCII_RE.sub(" ", t)
     t = _SPACES_RE.sub(" ", t).strip()
-    return t
+    words = (w.translate(_PUNCT_TABLE) for w in word_tokenize(t))
+    return " ".join(w for w in words if w.strip() and w not in _STOP_WORDS)
 
 def naive_location_extract(text: str) -> Optional[str]:
     """Fallback extractor if spaCy isn't available. Looks for Nigerian states/cities keywords."""

@@ -1,22 +1,16 @@
 FROM python:3.11-slim
 
-# set work dir
 WORKDIR /app
 
-# copy requirements first (better layer caching)
-COPY lassa_deploy/requirements.txt .
+# Install dependencies first for better layer caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    && python -m nltk.downloader -d /usr/local/share/nltk_data stopwords punkt punkt_tab
 
-# install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# App code and model artifacts (build from the deploy/ folder: docker build -t lassa-api deploy)
+COPY . .
 
-# copy everything inside lassa_deploy
-COPY lassa_deploy/ .
-
-# set environment variable
 ENV ARTIFACTS_DIR=/app
-
-# expose port
 EXPOSE 8000
 
-# run the FastAPI app
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
