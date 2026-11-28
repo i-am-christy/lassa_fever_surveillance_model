@@ -32,6 +32,10 @@ def to_python(obj):
         return obj.item()
     return obj
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 @app.post("/predict")
 def predict(body: TweetIn):
     """Predict relevance, and if relevant extract a location."""
