@@ -1,5 +1,9 @@
-import requests
+import os
 import time
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
 from typing import List, Dict
 
 def fetch_all_tweets(query: str, api_key: str) -> List[Dict]:
@@ -87,7 +91,11 @@ def fetch_all_tweets(query: str, api_key: str) -> List[Dict]:
 
 # Example usage
 if __name__ == "__main__":
-    api_key = "***REMOVED***"
+    root = Path(__file__).resolve().parents[2]
+    load_dotenv(root / ".env")
+    api_key = os.environ.get("TWITTERAPI_IO_KEY")
+    if not api_key:
+        raise SystemExit(f"TWITTERAPI_IO_KEY not found. Add it to {root / '.env'}")
     query = "lassa fever Nigeria lang:en"
     
     tweets = fetch_all_tweets(query, api_key)

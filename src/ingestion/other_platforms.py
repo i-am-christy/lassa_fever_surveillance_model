@@ -1,10 +1,19 @@
+import os
+from pathlib import Path
+
 import requests
 from bs4 import BeautifulSoup
 import feedparser
 import pandas as pd
+from dotenv import load_dotenv
 
-newsapi_key = "***REMOVED***"
-output_file = "other_platforms_lassa_data.csv"
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
+
+newsapi_key = os.environ.get("NEWSAPI_KEY")
+if not newsapi_key:
+    raise SystemExit(f"NEWSAPI_KEY not found. Add it to {ROOT / '.env'}")
+output_file = ROOT / "data" / "raw" / "other_platforms_lassa_data.csv"
 
 data = []
 
