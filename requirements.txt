@@ -10,3 +10,4 @@ joblib>=1.4
 matplotlib>=3.8
 seaborn>=0.13
 jupyter>=1.0
+vaderSentiment>=3.3   # optional: --sentiment in src/preprocessing/clean_label_lassa.py
