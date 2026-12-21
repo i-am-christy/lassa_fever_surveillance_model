@@ -15,6 +15,7 @@ __pycache__/
 nltk_data/
 data/labeled/tweets_for_labeling.csv
 data/labeled/tweets_auto_labeled.csv
+data/processed/
 
 #os/editor cruft
 .DS_Store
