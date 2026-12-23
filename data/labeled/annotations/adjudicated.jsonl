@@ -1,0 +1,18 @@
+{"tweet_id": "1634163257886793728", "relevant": 0, "entities": [["CEPI", "ORG"], ["IAVI", "ORG"], ["Liberia", "LOC"], ["PREVAIL", "ORG"]], "reason": "union"}
+{"tweet_id": "2023639798670365148", "relevant": 1, "entities": [["Borno", "LOC"], ["CJTF", "ORG"], ["DSS", "ORG"], ["EFCC", "ORG"], ["FG", "ORG"], ["INEC", "ORG"], ["Kaduna", "LOC"], ["Kaduna assembly", "ORG"], ["Kano", "LOC"], ["Kogi", "LOC"], ["NBS", "ORG"], ["NCDC", "ORG"], ["NDPC", "ORG"], ["Nigeria", "LOC"], ["Pretoria", "LOC"], ["THECABLE", "ORG"], ["Temu", "ORG"], ["UK", "LOC"], ["US", "LOC"]], "reason": "union: digest names FG, Kaduna assembly, US, CJTF, DSS, Kaduna"}
+{"tweet_id": "1223569443600654336", "relevant": 0, "entities": [["Heathrow", "LOC"], ["London", "LOC"], ["Nigeria", "LOC"]], "reason": "Dangote here is the donor (a person/foundation, ambiguous); Heathrow is a place"}
+{"tweet_id": "1236174974769127424", "relevant": 0, "entities": [["China", "LOC"], ["Connecticut", "LOC"], ["D.R Congo", "LOC"], ["Ebola River", "LOC"], ["Germany", "LOC"], ["Lassa", "LOC"], ["Marburg", "LOC"], ["Nigeria", "LOC"], ["Old Lyme", "LOC"], ["Uganda", "LOC"], ["Wuhan", "LOC"], ["Zika Forest", "LOC"]], "reason": "union: Lassa and Marburg named as towns; disease-name uses are skipped when compiling"}
+{"tweet_id": "1507665120608014336", "relevant": 1, "entities": [["EOC", "ORG"]], "reason": "union"}
+{"tweet_id": "974380059296518144", "relevant": 0, "entities": [["Gaduwa", "LOC"], ["Lassa Fever National EOC", "ORG"], ["NCDC", "ORG"], ["Nat. Reference Lab", "FAC"], ["NigeriaFELTP", "ORG"]], "reason": "union"}
+{"tweet_id": "1131504316370624513", "relevant": 1, "entities": [["FGN", "ORG"], ["FMEnvng", "ORG"], ["Idicare", "ORG"], ["Ondo State", "LOC"], ["Owo", "LOC"], ["South Western Nigeria", "LOC"], ["WHO", "ORG"]], "reason": "outbreak response activity in Owo; longest span South Western Nigeria"}
+{"tweet_id": "1554733835983650816", "relevant": 1, "entities": [], "reason": "main claim is ongoing deaths, same as other vague death claims labelled 1"}
+{"tweet_id": "2039424937803370960", "relevant": 1, "entities": [["APC", "ORG"], ["Abia", "LOC"], ["CBI News TV", "ORG"], ["Dangote Refinery", "ORG"], ["Indonesia", "LOC"], ["London", "LOC"], ["NCDC", "ORG"], ["Nigeria", "LOC"], ["North-west", "LOC"], ["PDP", "ORG"]], "reason": "longest name CBI News TV"}
+{"tweet_id": "1219874474381709313", "relevant": 0, "entities": [["Fmohnigeria", "ORG"], ["NCDCgov", "ORG"]], "reason": "about which agency to tag; outbreak only mentioned in passing"}
+{"tweet_id": "1083402664459886592", "relevant": 0, "entities": [["Irrua Specialist Teaching Hospital", "FAC"], ["Nigeria", "LOC"]], "reason": "union"}
+{"tweet_id": "956446581707943936", "relevant": 0, "entities": [["NHW", "ORG"]], "reason": "union: NHW = Nigeria Health Watch"}
+{"tweet_id": "1043166968084344832", "relevant": 1, "entities": [["Delta", "LOC"], ["NHW", "ORG"]], "reason": "union"}
+{"tweet_id": "1857185430837363133", "relevant": 1, "entities": [], "reason": "about a suspected case awaiting results, like other ruled-out suspected cases labelled 1"}
+{"tweet_id": "2079187061597200667", "relevant": 0, "entities": [["Lassa Lens Initiative", "ORG"], ["Sierra Leone", "LOC"]], "reason": "union"}
+{"tweet_id": "984840232561504256", "relevant": 1, "entities": [["Abia", "LOC"], ["NCDCgov", "ORG"]], "reason": "NCDC response visit with Lassa protocol training and PPE at a hospital"}
+{"tweet_id": "1963978187215630583", "relevant": 0, "entities": [["Abidjan", "LOC"], ["Côte d’Ivoire", "LOC"], ["ECOWAS", "ORG"], ["NCDC", "ORG"], ["NCDCgov", "ORG"], ["Nigeria", "LOC"]], "reason": "union"}
+{"tweet_id": "1861814943429034033", "relevant": 0, "entities": [["Health Fact Check Naija", "ORG"]], "reason": "union"}
