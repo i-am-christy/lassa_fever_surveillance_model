@@ -2,6 +2,8 @@
 
 Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and extracts the Nigerian location they mention. A TF-IDF + Random Forest classifier is served through a FastAPI service.
 
+The classifier is being replaced by a model with stronger named-entity recognition (NER). See [Next phase](#next-phase-labeling-for-the-ner-model) for the current work.
+
 ## Project layout
 
 ```
@@ -82,7 +84,30 @@ Duplicate texts are flagged, not dropped (`is_duplicate_text`, `dup_count`, `dup
 
 It also adds rule-based descriptive labels: `source_type` (official health, news, research, other organisation, individual), six topic flags with a `primary_topic`, `is_personal_voice`, and optional VADER sentiment. These describe who posted and what about; they are not the relevant/irrelevant label the classifier is trained on. Rows with `needs_review` set had no topic or author match. Check the rules against `--annotation-sample` before relying on them.
 
-## Labeling and training
+## Next phase: labeling for the NER model
+
+The new model needs two kinds of labels on the cleaned SocialData tweets: whether a tweet is relevant, and where the entities are in its text. The existing 1,710 labeled tweets (twitterapi.io, Apr–Aug 2025) only have relevance labels.
+
+1. **Check the rule-based labels.** Fill in `human_source_type` and `human_primary_topic` in `data/processed/tweets_clean_labeled_annotation_sample.csv` (200 rows) and compare them with the script's labels. Fix the rules in `src/preprocessing/clean_label_lassa.py` if accuracy is poor, since step 2 samples by these labels.
+2. **Build the annotation pool.** From `data/processed/tweets_clean_labeled.csv`, take tweets with `is_duplicate_text == False`, drop any `tweet_id` already in `data/labeled/tweets_labeled.csv`, and sample about 2,000, stratified by `year`, `source_type` and `primary_topic` so the set covers all years and kinds of accounts, not just news headlines. Use a fixed random seed.
+3. **Agree on the entity types before annotating.** Proposed:
+
+   | Label | Examples |
+   |---|---|
+   | `LOC` | Ondo State, Owo, Bauchi, Nigeria, Liberia |
+   | `FAC` | Irrua Specialist Teaching Hospital, FMC Owo |
+   | `ORG` | NCDC, WHO, Edo State Ministry of Health |
+
+   Write one short guideline with examples and edge cases (for example: is "Lassa" in "Lassa fever" a place? No).
+4. **Annotate.** Label spans in the `text_ner` column, not `text_raw` or `text_clean`, because the model will see `text_ner`. Label relevance (relevant / irrelevant, same definition as `tweets_labeled.csv`) on the same tweets. An annotation tool such as Label Studio or doccano exports character offsets. Have two people label the same 10% to measure agreement.
+5. **Save the results** in `data/labeled/`, keyed by `tweet_id` (as a string):
+   - `ner_annotations.jsonl`: one object per tweet, `{"tweet_id": "...", "text": "<text_ner>", "entities": [[start, end, "LOC"], ...], "relevant": 1}`
+   - Add the new relevance labels to `tweets_labeled.csv` or a sibling file with the same columns.
+6. **When splitting for training,** keep all copies of a duplicate text in the same split (group by the text), otherwise test scores will be inflated.
+
+Update this README and `deploy/` once the new model is chosen. Until then, the section below describes the current model.
+
+## Labeling and training (current model)
 
 ```bash
 python src/labeling/automatic_labelling.py      # rule-based labels; reports agreement with manual labels
