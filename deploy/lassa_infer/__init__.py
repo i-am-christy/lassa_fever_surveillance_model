@@ -1,3 +1,1 @@
-from .model import InferenceService, preprocess_text
-
-__all__ = ["InferenceService", "preprocess_text"]
+"""Inference for the Lassa fever tweet model: relevance, entities and Nigerian state."""

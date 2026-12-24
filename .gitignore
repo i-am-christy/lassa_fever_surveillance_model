@@ -21,3 +21,8 @@ data/processed/
 .DS_Store
 Thumbs.db
 .vscode/
+#trained models (rebuild with src/training/)
+models/
+
+#model weights for the API (download, see README)
+deploy/model/
