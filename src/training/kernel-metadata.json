@@ -1,0 +1,13 @@
+{
+  "id": "techrookie/lassa-ner-transformer",
+  "title": "Lassa NER transformer",
+  "code_file": "train_transformer.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["techrookie/lassa-tweets-ner-splits"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
