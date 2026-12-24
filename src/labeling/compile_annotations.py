@@ -1,13 +1,21 @@
 """Combine annotator batches into the final relevance and NER files.
 
 Inputs (data/labeled/):
-    annotation_pool.csv              the tweets that were annotated (build_annotation_pool.py)
-    annotations/batch_*.jsonl        one {"tweet_id", "relevant", "entities": [[text, label], ...]} per line
+    annotation_pool.csv              the 2,000-tweet sample (build_annotation_pool.py)
+    annotation_pool_rest.csv         optional: every other cleaned tweet (build_annotation_pool.py --rest);
+                                     rows with copy_of set take the labels of that tweet
+    annotations/batch_*.jsonl        sample batches: {"tweet_id", "relevant", "entities": [[text, label], ...]}
+    annotations/rest_*.jsonl         batches for the rest, same format
     annotations/adjudicated.jsonl    optional: final labels for tweets where two annotators disagreed
 
 Outputs (data/labeled/):
-    ner_annotations.jsonl            {"tweet_id", "text", "relevant", "entities": [[start, end, label], ...]}
-    tweets_labeled_socialdata.csv    relevance labels, same core columns as tweets_labeled.csv
+    ner_annotations.jsonl            {"tweet_id", "text", "relevant", "entities": [[start, end, label], ...],
+                                      "subset": "sample"|"rest", "label_source": "annotated"|"copy",
+                                      "copy_of": id of the tweet whose labels a copy takes, else null}
+    tweets_labeled_socialdata.csv    relevance labels, same core columns as tweets_labeled.csv, plus subset
+
+The sample was reviewed most closely; use it as the test set, and leave out of training
+the rest tweets whose copy_of is a sample tweet (they repeat its text).
 
 Some tweets are in two batches. The script reports how often the two annotators
 agree, and refuses to finish while a disagreement has no adjudicated label.
@@ -26,6 +34,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 LABELED = ROOT / "data" / "labeled"
 POOL = LABELED / "annotation_pool.csv"
+POOL_REST = LABELED / "annotation_pool_rest.csv"
 BATCHES = LABELED / "annotations"
 ADJUDICATED = BATCHES / "adjudicated.jsonl"
 RAW = ROOT / "data" / "raw" / "lassa_tweets_socialdata.csv"
@@ -40,12 +49,14 @@ NIGERIAN_STATES = (
     "Enugu|Gombe|Imo|Jigawa|Kaduna|Kano|Katsina|Kebbi|Kogi|Kwara|Lagos|Nasarawa|Niger|Ogun|Ondo|"
     "Osun|Oyo|Plateau|Rivers|Sokoto|Taraba|Yobe|Zamfara|FCT")
 BARE_STATE = re.compile(rf"(?:{NIGERIAN_STATES})(?: State)?", re.I)
+# Hotels and other venues are not entities (the guideline was added after the first rest batches).
+VENUE = re.compile(r"\b(hotel|hilton|sheraton)\b", re.I)
 
 
 def normalize(rec):
     """Apply labelling conventions that annotators may have applied differently."""
     rec["entities"] = [[name, "LOC" if label == "ORG" and BARE_STATE.fullmatch(name) else label]
-                       for name, label in rec.get("entities", [])]
+                       for name, label in rec.get("entities", []) if not VENUE.search(name)]
     return rec
 
 
@@ -90,12 +101,37 @@ def entity_set(rec):
     return {(e[0], e[1]) for e in rec.get("entities", [])}
 
 
+def report_agreement(pairs, name):
+    """Print relevance agreement (and Cohen's kappa) and entity F1 between two annotators."""
+    if not pairs:
+        return
+    rel_a = [p[0]["relevant"] for p in pairs.values()]
+    rel_b = [p[1]["relevant"] for p in pairs.values()]
+    n = len(pairs)
+    agree = sum(a == b for a, b in zip(rel_a, rel_b)) / n
+    pa, pb = sum(rel_a) / n, sum(rel_b) / n
+    chance = pa * pb + (1 - pa) * (1 - pb)
+    kappa = (agree - chance) / (1 - chance) if chance < 1 else 1.0
+    tp = sum(len(entity_set(a) & entity_set(b)) for a, b in pairs.values())
+    fa = sum(len(entity_set(a) - entity_set(b)) for a, b in pairs.values())
+    fb = sum(len(entity_set(b) - entity_set(a)) for a, b in pairs.values())
+    f1 = 2 * tp / (2 * tp + fa + fb) if tp + fa + fb else 1.0
+    print(f"Double-annotated tweets ({name}): {n}")
+    print(f"  relevance agreement {agree:.1%}, Cohen's kappa {kappa:.2f}")
+    print(f"  entity agreement (F1 on exact text + label) {f1:.2f}")
+
+
 def main():
-    pool = pd.read_csv(POOL, dtype=str).set_index("tweet_id")
+    pool = pd.read_csv(POOL, dtype=str).assign(subset="sample", copy_of="")
+    if POOL_REST.exists():
+        rest = pd.read_csv(POOL_REST, dtype=str, keep_default_na=False).assign(subset="rest")
+        pool = pd.concat([pool, rest], ignore_index=True)
+    pool = pool.set_index("tweet_id")
     texts = pool["text_ner"].to_dict()
+    copy_of = {t: o for t, o in pool["copy_of"].items() if o}
 
     by_id, problems = {}, []
-    for path in sorted(BATCHES.glob("batch_*.jsonl")):
+    for path in sorted(BATCHES.glob("batch_*.jsonl")) + sorted(BATCHES.glob("rest_*.jsonl")):
         for i, rec in enumerate(read_jsonl(path), 1):
             tid = str(rec["tweet_id"])
             where = f"{path.name}:{i}"
@@ -104,7 +140,7 @@ def main():
                 continue
             problems += check(rec, texts[tid], where)
             by_id.setdefault(tid, []).append(normalize(rec))
-    missing = set(texts) - set(by_id)
+    missing = set(texts) - set(by_id) - set(copy_of)
     if missing:
         problems.append(f"{len(missing)} pool tweets have no annotation, e.g. {sorted(missing)[:3]}")
     if problems:
@@ -113,21 +149,8 @@ def main():
 
     # Agreement on tweets annotated twice
     pairs = {t: recs[:2] for t, recs in by_id.items() if len(recs) >= 2}
-    if pairs:
-        rel_a = [p[0]["relevant"] for p in pairs.values()]
-        rel_b = [p[1]["relevant"] for p in pairs.values()]
-        n = len(pairs)
-        agree = sum(a == b for a, b in zip(rel_a, rel_b)) / n
-        pa, pb = sum(rel_a) / n, sum(rel_b) / n
-        chance = pa * pb + (1 - pa) * (1 - pb)
-        kappa = (agree - chance) / (1 - chance) if chance < 1 else 1.0
-        tp = sum(len(entity_set(a) & entity_set(b)) for a, b in pairs.values())
-        fa = sum(len(entity_set(a) - entity_set(b)) for a, b in pairs.values())
-        fb = sum(len(entity_set(b) - entity_set(a)) for a, b in pairs.values())
-        f1 = 2 * tp / (2 * tp + fa + fb) if tp + fa + fb else 1.0
-        print(f"Double-annotated tweets: {n}")
-        print(f"  relevance agreement {agree:.1%}, Cohen's kappa {kappa:.2f}")
-        print(f"  entity agreement (F1 on exact text + label) {f1:.2f}")
+    for name in ("sample", "rest"):
+        report_agreement({t: p for t, p in pairs.items() if pool.at[t, "subset"] == name}, name)
 
     adjudicated = ({str(r["tweet_id"]): normalize(r) for r in read_jsonl(ADJUDICATED)}
                    if ADJUDICATED.exists() else {})
@@ -143,6 +166,11 @@ def main():
             final[tid] = recs[0]
         else:
             unresolved.append(tid)
+    for tid, orig in copy_of.items():
+        if orig in final:
+            final[tid] = final[orig]
+        else:
+            problems.append(f"copy {tid}: original {orig} has no label")
     if problems or unresolved:
         print("\n".join(problems[:50]))
         if unresolved:
@@ -155,7 +183,11 @@ def main():
             text = texts[tid]
             rec = final[tid]
             f.write(json.dumps({"tweet_id": tid, "text": text, "relevant": rec["relevant"],
-                                "entities": to_spans(text, rec["entities"])}, ensure_ascii=False) + "\n")
+                                "entities": to_spans(text, rec["entities"]),
+                                "subset": pool.at[tid, "subset"],
+                                "label_source": "copy" if tid in copy_of else "annotated",
+                                "copy_of": copy_of.get(tid)},
+                               ensure_ascii=False) + "\n")
 
     raw = pd.read_csv(RAW, dtype=str).set_index("tweet_id")
     rel = pd.DataFrame({
@@ -166,6 +198,7 @@ def main():
         "lang": raw.loc[pool.index, "lang"].values,
         "userLocation": raw.loc[pool.index, "user_location"].values,
         "label": [final[t]["relevant"] for t in pool.index],
+        "subset": pool["subset"].values,
     })
     rel.to_csv(OUT_REL, index=False, encoding="utf-8")
 

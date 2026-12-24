@@ -31,7 +31,7 @@ deploy/                 FastAPI service, model artifacts, Dockerfile, render.yam
 | `data/raw/newsapi_articles.jsonl` | News articles from NewsAPI |
 | `data/raw/other_platforms_lassa_data.csv` | Headlines from Google News RSS and NewsAPI |
 | `data/labeled/tweets_labeled.csv` | 1,710 English tweets labeled relevant (642) / irrelevant (1,068) |
-| `data/labeled/ner_annotations.jsonl` | 2,000 SocialData tweets with relevance and entity spans (see below) |
+| `data/labeled/ner_annotations.jsonl` | 19,565 SocialData tweets with relevance and entity spans (see below) |
 
 Tweet IDs are stored as strings. Don't let pandas or Excel parse them as numbers: 19-digit IDs lose their last digits.
 
@@ -87,31 +87,47 @@ It also adds rule-based descriptive labels: `source_type` (official health, news
 
 ## Labels for the NER model
 
-The new model needs two kinds of labels: whether a tweet is relevant, and where the places, facilities and organisations are in its text. 2,000 cleaned SocialData tweets now have both.
+The new model needs two kinds of labels: whether a tweet is relevant, and where the places, facilities and organisations are in its text. All 19,565 cleaned SocialData tweets have both.
 
 ```bash
-python src/preprocessing/clean_label_lassa.py     # data/processed/tweets_clean_labeled.csv
-python src/labeling/build_annotation_pool.py      # data/labeled/annotation_pool.csv (seed 42)
-python src/labeling/compile_annotations.py        # batches -> final files, prints agreement
+python src/preprocessing/clean_label_lassa.py        # data/processed/tweets_clean_labeled.csv
+python src/labeling/build_annotation_pool.py         # data/labeled/annotation_pool.csv (seed 42)
+python src/labeling/build_annotation_pool.py --rest  # data/labeled/annotation_pool_rest.csv
+python src/labeling/compile_annotations.py           # batches -> final files, prints agreement
 ```
 
-- **Pool:** 2,000 English tweets with no repeated text and none from `tweets_labeled.csv`. Each year from 2018 to 2026 has 222–223 tweets; within a year the mix of account types and topics is kept.
 - **Guideline:** [`data/labeled/ANNOTATION_GUIDELINES.md`](data/labeled/ANNOTATION_GUIDELINES.md) defines relevance (reports or responds to actual Lassa activity) and the entity types `LOC`, `FAC` and `ORG`.
-- **Annotation:** the tweets were labelled in 8 batches by Claude (AI) annotators working from the guideline, one tweet at a time, on the `text_ner` text. 200 tweets (10%) were labelled twice by different annotators: relevance agreement 97.5% (Cohen's kappa 0.95), entity agreement F1 0.97. The 18 disagreements were settled in `annotations/adjudicated.jsonl`, each with a reason.
-- **Result:** 799 relevant, 1,201 irrelevant; 2,034 `LOC`, 1,769 `ORG` and 133 `FAC` spans.
+- **Sample (`subset` = `sample`):** 2,000 tweets with no repeated text and none from `tweets_labeled.csv`. Each year from 2018 to 2026 has 222–223 tweets; within a year the mix of account types and topics is kept. Labelled in 8 batches. It was reviewed most closely: use it as the test set.
+- **Rest (`subset` = `rest`):** the other 17,565 tweets. 16,216 were labelled in 55 batches; the other 1,349 repeat an earlier tweet's text and take its labels (`label_source` = `copy`).
+- **Annotation:** Claude (AI) annotators labelled every tweet one at a time from the guideline, on the `text_ner` text. Some tweets were labelled twice by different annotators:
+
+  | Subset | Labelled twice | Relevance agreement | Cohen's kappa | Entity F1 | Disagreements |
+  |---|---|---|---|---|---|
+  | sample | 200 | 97.5% | 0.95 | 0.97 | 18 |
+  | rest | 550 | 98.4% | 0.97 | 0.96 | 53 |
+
+  Each disagreement was settled in `annotations/adjudicated.jsonl` with a reason. The compiler also applies two conventions that early batches applied unevenly: a bare state name is `LOC`, not `ORG`, and hotels are not entities.
+- **Result:**
+
+  | Subset | Tweets | Relevant | Irrelevant | `LOC` | `ORG` | `FAC` |
+  |---|---|---|---|---|---|---|
+  | sample | 2,000 | 799 | 1,201 | 2,034 | 1,769 | 133 |
+  | rest | 17,565 | 7,459 | 10,106 | 15,913 | 14,150 | 962 |
+  | all | 19,565 | 8,258 | 11,307 | 17,947 | 15,919 | 1,095 |
 
 | File | Contents |
 |---|---|
-| `data/labeled/ner_annotations.jsonl` | `{"tweet_id", "text", "relevant", "entities": [[start, end, label], ...]}`; `text` is `text_ner`, offsets are character positions in it |
-| `data/labeled/tweets_labeled_socialdata.csv` | The same 2,000 relevance labels with the core columns of `tweets_labeled.csv` (`id`, `url`, `text`, `createdAt`, `lang`, `userLocation`, `label`) |
-| `data/labeled/annotation_pool.csv` | The sampled tweets with their year, source type and topic |
-| `data/labeled/annotations/` | Raw annotator batches and adjudications, kept so the labels can be audited and recompiled |
+| `data/labeled/ner_annotations.jsonl` | `{"tweet_id", "text", "relevant", "entities": [[start, end, label], ...], "subset", "label_source", "copy_of"}`; `text` is `text_ner`, offsets are character positions in it |
+| `data/labeled/tweets_labeled_socialdata.csv` | The same relevance labels with the core columns of `tweets_labeled.csv` (`id`, `url`, `text`, `createdAt`, `lang`, `userLocation`, `label`) plus `subset` |
+| `data/labeled/annotation_pool.csv` | The sample with each tweet's year, source type and topic |
+| `data/labeled/annotation_pool_rest.csv` | The rest, same columns plus `copy_of` (the tweet whose labels a copy takes) |
+| `data/labeled/annotations/` | Raw annotator batches (`batch_*` sample, `rest_*` rest) and adjudications, kept so the labels can be audited and recompiled |
 
 Before training:
 
 - **Spot-check by hand.** The labels are AI-generated. Have a person review a random 100–200 tweets, and fix any errors in `annotations/adjudicated.jsonl` (a tweet listed there overrides its batch labels), then re-run `compile_annotations.py`.
 - **Relevance is stricter than in `tweets_labeled.csv`.** Generic facts about Lassa are irrelevant here; the older set marked some of them relevant. Relabel or drop those before mixing the two sets.
-- **Split by text,** keeping all copies of a repeated text in the same split, or test scores will be inflated.
+- **Split by text.** Train on `rest` and test on `sample`, but leave out the 152 `rest` tweets whose `copy_of` is a sample tweet: they repeat a test tweet's text. Within `rest`, keep each copy in the same split as the tweet in its `copy_of`, or validation scores will be inflated.
 - The rule-based `source_type`/`primary_topic` labels used for sampling have not been checked against `--annotation-sample` yet.
 
 Update this README and `deploy/` once the new model is chosen. Until then, the section below describes the current model.

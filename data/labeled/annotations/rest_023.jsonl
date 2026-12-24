@@ -1,0 +1,305 @@
+{"tweet_id": "967912947233128449", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1590803057629356032", "relevant": 0, "entities": [["Uganda","LOC"]]}
+{"tweet_id": "1097455097561473024", "relevant": 0, "entities": [["Nigerian Centre For Disease Control","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "1489212037871906822", "relevant": 0, "entities": []}
+{"tweet_id": "1083210589432885248", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1800125772159394199", "relevant": 0, "entities": [["Nigeria","LOC"],["TheICIR","ORG"]]}
+{"tweet_id": "1911758322564313419", "relevant": 0, "entities": []}
+{"tweet_id": "1525522369326067712", "relevant": 0, "entities": [["Ekpoma","LOC"],["Edo State","LOC"],["Nigeria","LOC"],["Josemaria Escriva Foundation","ORG"],["UNICEF_Nigeria","ORG"],["TYDFoundation","ORG"]]}
+{"tweet_id": "962958651332972544", "relevant": 0, "entities": [["WHO","ORG"]]}
+{"tweet_id": "1118165197523509248", "relevant": 0, "entities": [["Enugu","LOC"]]}
+{"tweet_id": "1491672627370500098", "relevant": 0, "entities": [["ATBU","ORG"]]}
+{"tweet_id": "1199095442954424320", "relevant": 1, "entities": [["Leiden University Medical Center","FAC"],["LUMC","FAC"],["Sierra Leone","LOC"],["rivm","ORG"]]}
+{"tweet_id": "1760695392973299783", "relevant": 1, "entities": []}
+{"tweet_id": "2021281950858678767", "relevant": 0, "entities": []}
+{"tweet_id": "2107943621509181607", "relevant": 0, "entities": [["Russia","LOC"],["Irkutsk Anti-Plague Research Institute","ORG"],["Siberia","LOC"],["World Health Organization","ORG"],["WHO","ORG"],["Soviet Union","LOC"],["U.S. State Department","ORG"],["Russian Federation","LOC"],["America","LOC"]]}
+{"tweet_id": "1072076857175097344", "relevant": 0, "entities": [["Nigeria","LOC"],["Roche Diagnostics","ORG"],["ASLM","ORG"]]}
+{"tweet_id": "982169799349256192", "relevant": 0, "entities": []}
+{"tweet_id": "1671851110175236097", "relevant": 1, "entities": []}
+{"tweet_id": "1624039493140357124", "relevant": 0, "entities": []}
+{"tweet_id": "1220857562481987584", "relevant": 1, "entities": [["Bauchi State","LOC"]]}
+{"tweet_id": "1491532499805253646", "relevant": 1, "entities": [["England","LOC"],["MetroUK","ORG"]]}
+{"tweet_id": "1094966536287252481", "relevant": 1, "entities": [["WHO","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1950571239476703575", "relevant": 0, "entities": [["ECOWAS","ORG"],["Abidjan","LOC"],["Côte d'Ivoire","LOC"]]}
+{"tweet_id": "2069326037146611855", "relevant": 1, "entities": [["Benue","LOC"],["westtrybe","ORG"]]}
+{"tweet_id": "1965817853678133458", "relevant": 0, "entities": [["ECOWAS","ORG"],["Abidjan","LOC"]]}
+{"tweet_id": "1245261598996017154", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1898700983703629967", "relevant": 1, "entities": [["UK","LOC"],["England","LOC"],["Metro","ORG"]]}
+{"tweet_id": "1639165788077662208", "relevant": 0, "entities": []}
+{"tweet_id": "1821947189796700407", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1960758405552820559", "relevant": 1, "entities": [["Nigeria","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "2018421915380064626", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1257666239452848128", "relevant": 0, "entities": [["Rwanda","LOC"],["East Africa","LOC"]]}
+{"tweet_id": "1182770274611150851", "relevant": 0, "entities": []}
+{"tweet_id": "1085070600614395904", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1793533593152594048", "relevant": 1, "entities": [["Nigeria","LOC"],["PremiumTimesng","ORG"]]}
+{"tweet_id": "1762872289748554199", "relevant": 0, "entities": [["Federal Government","ORG"],["Abuja","LOC"],["Nigeria","LOC"]]}
+{"tweet_id": "1150812258508922882", "relevant": 0, "entities": [["allafrica","ORG"],["West Africa","LOC"]]}
+{"tweet_id": "1851145814930006426", "relevant": 0, "entities": []}
+{"tweet_id": "2112456918312657161", "relevant": 0, "entities": [["COLPHYS","ORG"],["FUNAABNigeria","ORG"],["funaab","ORG"]]}
+{"tweet_id": "1914233429882778070", "relevant": 0, "entities": [["West Africa","LOC"]]}
+{"tweet_id": "1219360598028431366", "relevant": 0, "entities": []}
+{"tweet_id": "1420330640369725445", "relevant": 0, "entities": []}
+{"tweet_id": "1223520699576393729", "relevant": 0, "entities": []}
+{"tweet_id": "2114658501116956873", "relevant": 0, "entities": [["ilorin","LOC"]]}
+{"tweet_id": "1324739916186722305", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "2102925234978410530", "relevant": 1, "entities": [["Nigeria","LOC"],["Central Bank of Nigeria","ORG"],["Federal Government","ORG"],["NSCDC","ORG"],["Niger State","LOC"],["Federal University Dutsin-Ma","ORG"],["Katsina State","LOC"],["Europe","LOC"],["United Nations General Assembly","ORG"],["New York","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "978908296873758721", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1912949338214744218", "relevant": 0, "entities": [["African Centre of Excellence for Genomics of Infectious Diseases","ORG"],["Redeemer's University","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "965282767423488000", "relevant": 1, "entities": [["Africa","LOC"]]}
+{"tweet_id": "1564141849085939712", "relevant": 1, "entities": [["Ondo","LOC"],["Edo","LOC"]]}
+{"tweet_id": "1251414078083514373", "relevant": 1, "entities": []}
+{"tweet_id": "1290084749998878720", "relevant": 0, "entities": [["Lassa","LOC"]]}
+{"tweet_id": "2026579167907819752", "relevant": 0, "entities": []}
+{"tweet_id": "1101029519912329216", "relevant": 1, "entities": [["Ondo","LOC"],["NMA","ORG"]]}
+{"tweet_id": "983261620334944256", "relevant": 0, "entities": [["NCDC","ORG"],["AIT_Online","ORG"]]}
+{"tweet_id": "1428688296226562055", "relevant": 0, "entities": [["AstraZeneca","ORG"]]}
+{"tweet_id": "2018727479876243650", "relevant": 0, "entities": []}
+{"tweet_id": "1635924440902176770", "relevant": 0, "entities": [["NCDCgov","ORG"]]}
+{"tweet_id": "2020524313141510367", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1319175286269874177", "relevant": 0, "entities": []}
+{"tweet_id": "1871411384560279868", "relevant": 1, "entities": [["FG","ORG"],["Abuja","LOC"]]}
+{"tweet_id": "1041577503175913472", "relevant": 1, "entities": [["Delta","LOC"]]}
+{"tweet_id": "1943044894286844131", "relevant": 0, "entities": []}
+{"tweet_id": "1629142727873929216", "relevant": 0, "entities": [["CUREID","ORG"]]}
+{"tweet_id": "1459268963079176197", "relevant": 0, "entities": [["colabobio","ORG"],["sabeti_lab","ORG"],["broadinstitute","ORG"],["ISTH_Irrua","FAC"],["Nigeria","LOC"]]}
+{"tweet_id": "1261775561879363585", "relevant": 0, "entities": []}
+{"tweet_id": "960526690618310656", "relevant": 1, "entities": [["AFRO","ORG"],["Ethiopia","LOC"],["Benin","LOC"],["Nigeria","LOC"],["Uganda","LOC"],["South Sudan","LOC"]]}
+{"tweet_id": "1650666381111689218", "relevant": 0, "entities": [["Britain","LOC"],["TelGlobalHealth","ORG"]]}
+{"tweet_id": "1492167113867411468", "relevant": 0, "entities": []}
+{"tweet_id": "1571522643823583233", "relevant": 1, "entities": [["Nigeria","LOC"],["Nigeria Center for Disease Control","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "1085466624357031936", "relevant": 0, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1257666247287848961", "relevant": 0, "entities": [["Boston College","ORG"],["Africa","LOC"],["Rwanda","LOC"]]}
+{"tweet_id": "1947593361805676851", "relevant": 0, "entities": [["Irrua Specialist Teaching Hospital","FAC"],["ISTH","FAC"],["NCDCgov","ORG"],["CepiVaccines","ORG"],["NCDC","ORG"],["CEPI","ORG"]]}
+{"tweet_id": "1239533899350446080", "relevant": 1, "entities": [["Bauchi","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "1168934003262537728", "relevant": 1, "entities": [["Croozefm","ORG"],["Liberia","LOC"]]}
+{"tweet_id": "1221689726480125953", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1763207544548594119", "relevant": 0, "entities": [["CSIS","ORG"],["National Microbiology Lab","FAC"],["Canada","LOC"],["Winnipeg","LOC"],["PLA","ORG"],["Academy of Military Medical Sciences","ORG"],["PHAC","ORG"],["Canadian Sciences Centre for Human and Animal Health","FAC"],["Government of Canada","ORG"],["Winnipeg National Microbiology Laboratory","FAC"],["National Institute for Food and Drug Control","ORG"],["China","LOC"]]}
+{"tweet_id": "1094667775946227712", "relevant": 1, "entities": [["Nigeria","LOC"],["NCDCgov","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "1625116735731908610", "relevant": 0, "entities": []}
+{"tweet_id": "1631301278260158464", "relevant": 0, "entities": []}
+{"tweet_id": "955464307617263616", "relevant": 1, "entities": [["Kogi","LOC"],["Ebonyi","LOC"]]}
+{"tweet_id": "2013526351857189159", "relevant": 0, "entities": [["NCDC","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1105153945050189824", "relevant": 1, "entities": [["Uganda","LOC"],["DR Congo","LOC"],["Namibia","LOC"],["Nigeria","LOC"]]}
+{"tweet_id": "1724821878273888330", "relevant": 0, "entities": [["Nigeria","LOC"],["Benin","LOC"],["Guinea","LOC"],["Liberia","LOC"],["Sierra Leone","LOC"],["CEPI","ORG"]]}
+{"tweet_id": "987334243335405569", "relevant": 1, "entities": [["European Civil Protection and Humanitarian Aid Operations","ORG"],["ECHO","ORG"],["ISTH","FAC"],["Edo","LOC"],["WHO","ORG"]]}
+{"tweet_id": "2095201155580043595", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1774699915286872492", "relevant": 1, "entities": [["Rivers State","LOC"]]}
+{"tweet_id": "1494182283888234497", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1222238100111360007", "relevant": 1, "entities": [["Taraba","LOC"]]}
+{"tweet_id": "1221530609698238464", "relevant": 1, "entities": [["Kogi","LOC"]]}
+{"tweet_id": "1222208521065967616", "relevant": 1, "entities": []}
+{"tweet_id": "1912440235486556347", "relevant": 1, "entities": []}
+{"tweet_id": "1885021639429042529", "relevant": 0, "entities": []}
+{"tweet_id": "956207260077887488", "relevant": 1, "entities": [["NCDCgov","ORG"],["WHO Nigeria","ORG"]]}
+{"tweet_id": "1236798812242370560", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1051894754970148864", "relevant": 0, "entities": []}
+{"tweet_id": "2070484258678784499", "relevant": 0, "entities": [["Nigerian institute of medical research","ORG"],["CBN","ORG"],["Nigeria center for disease control","ORG"]]}
+{"tweet_id": "1761274680067924022", "relevant": 1, "entities": [["Rivers State","LOC"],["RSUTH_PH","FAC"],["NCDCgov","ORG"],["RiversPHEOC","ORG"],["WHONigeria","ORG"]]}
+{"tweet_id": "965685329041743872", "relevant": 1, "entities": [["Edo State","LOC"],["WHO","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1009340377705295873", "relevant": 0, "entities": [["African Center of Excellence for Genomics of Infectious Diseases","ORG"],["Redeemer's University","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "2071930147859558613", "relevant": 0, "entities": [["NECO","ORG"],["ISWAP","ORG"],["Lassa","LOC"],["Askira/Uba LGA","LOC"],["Borno State","LOC"]]}
+{"tweet_id": "1492189355351363589", "relevant": 1, "entities": [["UK","LOC"]]}
+{"tweet_id": "2123660681236860987", "relevant": 0, "entities": []}
+{"tweet_id": "958723769006284801", "relevant": 1, "entities": [["Delta State","LOC"]]}
+{"tweet_id": "1226538945024077824", "relevant": 1, "entities": [["Edo","LOC"]]}
+{"tweet_id": "2052308333290267092", "relevant": 0, "entities": [["Africa","LOC"]]}
+{"tweet_id": "1528321542706315264", "relevant": 0, "entities": []}
+{"tweet_id": "955725931884302337", "relevant": 0, "entities": [["Aso Rock","LOC"]]}
+{"tweet_id": "1560999478349295619", "relevant": 0, "entities": [["West Africa","LOC"],["Sierra Leone","LOC"],["Liberia","LOC"],["Guinea","LOC"],["Nigeria","LOC"]]}
+{"tweet_id": "1392843469186637824", "relevant": 1, "entities": [["NCDCRRT","ORG"],["Bauchi State","LOC"]]}
+{"tweet_id": "1526969940779073536", "relevant": 0, "entities": [["NCDCgov","ORG"],["CEPIvaccines","ORG"],["FINDdx","ORG"],["Zalgen","ORG"],["Epicentre_MSF","ORG"],["BNITM_de","ORG"],["P95epidemiology","ORG"]]}
+{"tweet_id": "969274938006831105", "relevant": 0, "entities": []}
+{"tweet_id": "1285309829628735488", "relevant": 0, "entities": []}
+{"tweet_id": "1235306186116935687", "relevant": 1, "entities": []}
+{"tweet_id": "1561585948533587968", "relevant": 1, "entities": [["Nigeria Centre for Disease Control","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "2042645474746728670", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "981855648534204416", "relevant": 1, "entities": [["Nigeria","LOC"],["Nigeria Centre for Disease Control","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "1747476615381356701", "relevant": 1, "entities": [["NCDC","ORG"],["Africa","LOC"]]}
+{"tweet_id": "956139451159334913", "relevant": 1, "entities": [["Imo state","LOC"],["channelstv","ORG"]]}
+{"tweet_id": "1851187669667115374", "relevant": 0, "entities": []}
+{"tweet_id": "2029241724065693862", "relevant": 1, "entities": [["Enugu State","LOC"],["Benue State","LOC"]]}
+{"tweet_id": "1273616482631471113", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1080511859747364865", "relevant": 0, "entities": [["Abuja","LOC"]]}
+{"tweet_id": "2067543257869856915", "relevant": 0, "entities": [["ECOWAS","ORG"]]}
+{"tweet_id": "1525140159141974016", "relevant": 1, "entities": [["KwaZulu-Natal","LOC"],["National Institute for Communicable Diseases","ORG"]]}
+{"tweet_id": "1219640309023416327", "relevant": 1, "entities": []}
+{"tweet_id": "990153580228300800", "relevant": 0, "entities": [["Lagos","LOC"]]}
+{"tweet_id": "1760309768688714015", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "2052408477939585529", "relevant": 0, "entities": []}
+{"tweet_id": "1125331994051792897", "relevant": 0, "entities": []}
+{"tweet_id": "1200970339414614016", "relevant": 0, "entities": []}
+{"tweet_id": "1899886514202345489", "relevant": 0, "entities": [["WAHO","ORG"],["ECOWAS","ORG"],["ECOWAS_LIC","ORG"]]}
+{"tweet_id": "1736619334292947028", "relevant": 1, "entities": [["Nigeria","LOC"],["NaijaNews","ORG"],["Naija News","ORG"]]}
+{"tweet_id": "2023091745404473490", "relevant": 1, "entities": [["Edo","LOC"]]}
+{"tweet_id": "1904952992849440914", "relevant": 1, "entities": [["NYSC","ORG"],["Ogun State","LOC"]]}
+{"tweet_id": "1861360762762957009", "relevant": 0, "entities": [["NCDCgov","ORG"],["Nigeria","LOC"],["CEPI","ORG"]]}
+{"tweet_id": "1964783960481050849", "relevant": 0, "entities": []}
+{"tweet_id": "1644002813066747905", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1485502624254332929", "relevant": 1, "entities": [["Federal Govt","ORG"]]}
+{"tweet_id": "1492181197966958595", "relevant": 0, "entities": [["UK","LOC"]]}
+{"tweet_id": "1266708494960427009", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1804504522804342794", "relevant": 0, "entities": [["acegid","ORG"],["aefutha","FAC"],["Abakaliki","LOC"],["FMC_Owo","FAC"],["CEPIvaccines","ORG"],["IVIHeadquarters","ORG"]]}
+{"tweet_id": "1957000291758604314", "relevant": 0, "entities": [["Nigeria","LOC"],["CEPI","ORG"]]}
+{"tweet_id": "1343229194319368202", "relevant": 0, "entities": []}
+{"tweet_id": "1559166543820365825", "relevant": 1, "entities": [["Nigeria Centre for Disease Control","ORG"],["NCDC","ORG"],["Nigeria Info FM","ORG"]]}
+{"tweet_id": "1612902162014633985", "relevant": 0, "entities": []}
+{"tweet_id": "2079179056562442283", "relevant": 0, "entities": [["Borno","LOC"],["Lassa","LOC"],["Dille","LOC"],["Askira/Uba Local Government Area","LOC"],["Borno State","LOC"],["Ghana","LOC"]]}
+{"tweet_id": "1537519494494846976", "relevant": 0, "entities": [["WHO","ORG"]]}
+{"tweet_id": "1492186188505133066", "relevant": 0, "entities": []}
+{"tweet_id": "1813214533659382165", "relevant": 0, "entities": []}
+{"tweet_id": "1072403500468969472", "relevant": 1, "entities": [["WHO AFRO","ORG"],["Democratic Republic of the Congo","LOC"],["Nigeria","LOC"],["Mauritius","LOC"],["South Sudan","LOC"]]}
+{"tweet_id": "1100648179593371649", "relevant": 0, "entities": [["Nigeria","LOC"],["NCDCgov","ORG"]]}
+{"tweet_id": "2112619503477563406", "relevant": 0, "entities": [["FCT","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "1085988895714611205", "relevant": 0, "entities": [["ARISEtv","ORG"]]}
+{"tweet_id": "1234392650461204482", "relevant": 0, "entities": []}
+{"tweet_id": "958425959157428224", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1399819735643037696", "relevant": 0, "entities": [["Globe","ORG"]]}
+{"tweet_id": "1856950448495706611", "relevant": 1, "entities": [["Bauchi","LOC"],["Taraba","LOC"],["wikkitimes","ORG"]]}
+{"tweet_id": "1235584881205350401", "relevant": 1, "entities": []}
+{"tweet_id": "1651105038939373568", "relevant": 0, "entities": [["Britain","LOC"]]}
+{"tweet_id": "1286346331544485891", "relevant": 0, "entities": []}
+{"tweet_id": "1491760992434458627", "relevant": 1, "entities": [["UK","LOC"]]}
+{"tweet_id": "1490632955198197760", "relevant": 1, "entities": [["Nigeria","LOC"],["NCDC","ORG"],["vanguardnews","ORG"]]}
+{"tweet_id": "1840378568469102756", "relevant": 0, "entities": []}
+{"tweet_id": "1911834878590460399", "relevant": 0, "entities": [["UK","LOC"]]}
+{"tweet_id": "1176207736960217094", "relevant": 1, "entities": [["Benue","LOC"]]}
+{"tweet_id": "1712457939548504242", "relevant": 0, "entities": [["West Africa","LOC"],["Nigeria","LOC"],["CEPIvaccines","ORG"]]}
+{"tweet_id": "1683085056011632642", "relevant": 0, "entities": []}
+{"tweet_id": "956779360824057856", "relevant": 1, "entities": [["TVCNews_Africa","ORG"]]}
+{"tweet_id": "1532346882550374401", "relevant": 0, "entities": [["WHO","ORG"]]}
+{"tweet_id": "1888123923201511921", "relevant": 0, "entities": [["APC","ORG"],["Katsina","LOC"],["Lagos","LOC"],["INEC","ORG"],["Nigeria","LOC"],["IBEDC","ORG"],["Niger Delta","LOC"],["Akwa Ibom","LOC"],["Ebonyi","LOC"]]}
+{"tweet_id": "1858025622036983866", "relevant": 1, "entities": [["Nigeria Centre for Disease Control","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "952980024847749121", "relevant": 1, "entities": [["NCDC","ORG"],["Ebonyi","LOC"]]}
+{"tweet_id": "961185214058950656", "relevant": 0, "entities": [["NigeriaInfoAbj","ORG"]]}
+{"tweet_id": "2003061086333874480", "relevant": 1, "entities": [["Nigeria","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "1211759102357057536", "relevant": 1, "entities": [["Ndiovu","LOC"],["Nigeria","LOC"],["MSF","ORG"]]}
+{"tweet_id": "969678414289481729", "relevant": 1, "entities": [["Nigerian Centre For Disease Control","ORG"]]}
+{"tweet_id": "1955850637834424616", "relevant": 0, "entities": [["West Africa","LOC"],["MDPIOpenAccess","ORG"],["RoyalVetCollege","ORG"]]}
+{"tweet_id": "1033376475536404485", "relevant": 0, "entities": [["West Africa","LOC"]]}
+{"tweet_id": "1641023141999771649", "relevant": 1, "entities": []}
+{"tweet_id": "2049816711650500656", "relevant": 0, "entities": [["Nigeria","LOC"],["Fmohnigeria","ORG"]]}
+{"tweet_id": "965699438063833089", "relevant": 0, "entities": []}
+{"tweet_id": "1080909551459655680", "relevant": 0, "entities": []}
+{"tweet_id": "2105250023298793737", "relevant": 0, "entities": [["ECOWAS","ORG"],["West Africa","LOC"]]}
+{"tweet_id": "1484837856875266051", "relevant": 1, "entities": [["Nigeria","LOC"],["Sierra Leone","LOC"]]}
+{"tweet_id": "1223999701462212610", "relevant": 1, "entities": [["NHW","ORG"]]}
+{"tweet_id": "1569602240851185665", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1598119628555055104", "relevant": 0, "entities": []}
+{"tweet_id": "1261385700101861376", "relevant": 0, "entities": []}
+{"tweet_id": "2045672777521213661", "relevant": 0, "entities": [["First Aid Hub","ORG"]]}
+{"tweet_id": "1761783766463181020", "relevant": 0, "entities": []}
+{"tweet_id": "1451521459306835968", "relevant": 0, "entities": [["Africa","LOC"],["CEPI","ORG"],["NYC","LOC"]]}
+{"tweet_id": "1564972524311494656", "relevant": 0, "entities": []}
+{"tweet_id": "1921572407141175578", "relevant": 0, "entities": [["CEPIvaccines","ORG"],["CEPI","ORG"],["West Africa","LOC"]]}
+{"tweet_id": "969935854599901186", "relevant": 1, "entities": [["Etsako West","LOC"],["Edo State","LOC"],["Irrua Hospital","FAC"],["Nigeria","LOC"]]}
+{"tweet_id": "2088282236659388521", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1345840881295831051", "relevant": 0, "entities": []}
+{"tweet_id": "1624429877959983105", "relevant": 1, "entities": []}
+{"tweet_id": "966938240702865408", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1365351085590913028", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "2105241997988508067", "relevant": 1, "entities": [["Nigeria","LOC"],["NCDCgov","ORG"]]}
+{"tweet_id": "1619777025300123652", "relevant": 1, "entities": [["Nigeria","LOC"],["Edo State","LOC"]]}
+{"tweet_id": "1041725427818131463", "relevant": 1, "entities": [["Umolu","LOC"],["Ndokwa East","LOC"],["Delta state Govt","ORG"]]}
+{"tweet_id": "1334534084228427780", "relevant": 0, "entities": []}
+{"tweet_id": "1108431376125231104", "relevant": 1, "entities": [["ALIMA","ORG"],["NCDC","ORG"],["FMC Owo","FAC"]]}
+{"tweet_id": "1490029029122097158", "relevant": 1, "entities": [["Nigeria","LOC"],["Africa","LOC"]]}
+{"tweet_id": "1197766966209122304", "relevant": 0, "entities": [["FCT","LOC"]]}
+{"tweet_id": "956613605784465408", "relevant": 0, "entities": []}
+{"tweet_id": "2093283845957193862", "relevant": 0, "entities": [["Borno","LOC"]]}
+{"tweet_id": "1927439088740634899", "relevant": 0, "entities": []}
+{"tweet_id": "1224021624149762052", "relevant": 0, "entities": [["Imo State","LOC"]]}
+{"tweet_id": "2027987500161995181", "relevant": 1, "entities": [["Benue State Government","ORG"]]}
+{"tweet_id": "1791207047880470561", "relevant": 1, "entities": [["WHO","ORG"],["USAID","ORG"],["Edo state MoH","ORG"],["Edo state","LOC"]]}
+{"tweet_id": "988993634493231104", "relevant": 1, "entities": [["National Hajj Commission of Nigeria","ORG"],["NAHCON","ORG"],["Office of Secretary to the Govt of the Federation","ORG"],["OSGF","ORG"]]}
+{"tweet_id": "1096012440779792385", "relevant": 0, "entities": [["CNBCAfrica","ORG"]]}
+{"tweet_id": "2081232356489245065", "relevant": 1, "entities": [["Abuja","LOC"],["Nigeria Centre for Disease Control and Prevention","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "960652086395506688", "relevant": 1, "entities": []}
+{"tweet_id": "1091313377345974273", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "2112844653644878017", "relevant": 0, "entities": [["West Africa","LOC"],["Lassa Fever Coalition","ORG"]]}
+{"tweet_id": "1548744798521131009", "relevant": 0, "entities": [["Navrongo","LOC"],["Kintampo","LOC"],["Upper East","LOC"],["Bono East","LOC"],["Ghana News Agency","ORG"],["GNA","ORG"]]}
+{"tweet_id": "1999648167621722326", "relevant": 0, "entities": []}
+{"tweet_id": "1220241484462485504", "relevant": 1, "entities": [["Ogun","LOC"]]}
+{"tweet_id": "1006151717765906434", "relevant": 1, "entities": [["EOC","ORG"],["Adamawa SMOH","ORG"],["WHONigeria","ORG"]]}
+{"tweet_id": "1895072221518872777", "relevant": 1, "entities": [["Nigeria Centre for Disease Control and Prevention","ORG"],["NCDC","ORG"]]}
+{"tweet_id": "1091313392231636995", "relevant": 0, "entities": []}
+{"tweet_id": "1238355626004115456", "relevant": 0, "entities": [["China","LOC"],["CDC","ORG"],["WHO","ORG"]]}
+{"tweet_id": "1766032376449155285", "relevant": 0, "entities": []}
+{"tweet_id": "1363183770849845251", "relevant": 0, "entities": []}
+{"tweet_id": "1287620415586623489", "relevant": 0, "entities": [["UNEP","ORG"],["Forbes","ORG"]]}
+{"tweet_id": "1584151611105951744", "relevant": 0, "entities": [["BNITM_de","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1085942670059597824", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "2020061199673794787", "relevant": 1, "entities": [["Owo","LOC"],["Ondo state","LOC"]]}
+{"tweet_id": "1116996147552428033", "relevant": 0, "entities": []}
+{"tweet_id": "1941862571708956779", "relevant": 0, "entities": [["Nigeria","LOC"],["NCDCgov","ORG"]]}
+{"tweet_id": "1819383734346326371", "relevant": 0, "entities": []}
+{"tweet_id": "2045420802460282960", "relevant": 1, "entities": [["VetKonect","ORG"]]}
+{"tweet_id": "1584150210288107521", "relevant": 0, "entities": [["CEPI","ORG"]]}
+{"tweet_id": "1885064837199503624", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1224064124889501697", "relevant": 0, "entities": [["SKT","LOC"],["Sokoto state government","ORG"]]}
+{"tweet_id": "954228477477244928", "relevant": 1, "entities": [["Ebonyi","LOC"],["Benue","LOC"],["N'Assembly","ORG"],["Raypower Nigeria","ORG"]]}
+{"tweet_id": "1054417164827025409", "relevant": 0, "entities": [["Nigeria","LOC"],["NEJM","ORG"]]}
+{"tweet_id": "1058319811338354688", "relevant": 0, "entities": [["NIAID","ORG"],["naturecomms","ORG"]]}
+{"tweet_id": "964429962571792384", "relevant": 1, "entities": []}
+{"tweet_id": "2027996618402800054", "relevant": 1, "entities": [["Benue State Government","ORG"],["Benue State University Teaching Hospital","FAC"],["BSUTH","FAC"],["Makurdi","LOC"],["Federal Medical Centre","FAC"],["FMC","FAC"],["Apir","LOC"]]}
+{"tweet_id": "1851106193994879450", "relevant": 1, "entities": [["Iowa","LOC"],["West Africa","LOC"]]}
+{"tweet_id": "955498141758971909", "relevant": 1, "entities": []}
+{"tweet_id": "1115866802473639936", "relevant": 0, "entities": [["SilverbirdTV","ORG"],["Emergency Operations Centre","ORG"],["EOC","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1499032533366882312", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1653370365232414721", "relevant": 0, "entities": [["NCDCgov","ORG"],["UCLPopHealthSci","ORG"],["UCLLifeSciences","ORG"]]}
+{"tweet_id": "1092385175651209216", "relevant": 1, "entities": [["RRT","ORG"],["Ebonyi State","LOC"]]}
+{"tweet_id": "2004028017866129631", "relevant": 0, "entities": [["Hong Kong","LOC"],["Centre for Health Protection","ORG"],["CHP","ORG"],["Guangdong","LOC"],["Hubei","LOC"],["Guamgxi","LOC"],["China","LOC"]]}
+{"tweet_id": "1585436617766060040", "relevant": 0, "entities": [["LJI","ORG"],["ScienceTM","ORG"]]}
+{"tweet_id": "965642605009817601", "relevant": 1, "entities": [["World Health Organisation","ORG"],["WHO","ORG"],["Nigeria Centre for Disease Control","ORG"],["NCDCgov","ORG"],["Edo State","LOC"]]}
+{"tweet_id": "1456327869496451086", "relevant": 0, "entities": [["acegid","ORG"]]}
+{"tweet_id": "1101529706111922177", "relevant": 1, "entities": [["INEC","ORG"],["NDLEA","ORG"],["Ondo state","LOC"],["Nigeria Info","ORG"]]}
+{"tweet_id": "1771179425188745536", "relevant": 1, "entities": [["Delta Govt","ORG"]]}
+{"tweet_id": "1993666223406498155", "relevant": 0, "entities": [["Eastern Province","LOC"],["Sierra Leone","LOC"]]}
+{"tweet_id": "2075965351683051872", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "963345438538653696", "relevant": 0, "entities": [["Sunrise 3 FM","ORG"]]}
+{"tweet_id": "1498134585728712707", "relevant": 1, "entities": []}
+{"tweet_id": "1004399906340171776", "relevant": 0, "entities": [["Nigeria","LOC"],["WHONigeria","ORG"],["NCDCgov","ORG"],["WHOAFRO","ORG"]]}
+{"tweet_id": "1243248926838476802", "relevant": 1, "entities": [["FMEnvng","ORG"]]}
+{"tweet_id": "972915336747061248", "relevant": 0, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1240451021211676673", "relevant": 0, "entities": []}
+{"tweet_id": "1220064658129915904", "relevant": 1, "entities": [["Delta State Government","ORG"],["Federal Medical Centre, Asaba","FAC"]]}
+{"tweet_id": "2048330071962706119", "relevant": 1, "entities": [["Oyo","LOC"],["Oyo State Government","ORG"],["Ibadan","LOC"]]}
+{"tweet_id": "1890097998123638997", "relevant": 1, "entities": [["Ondo State","LOC"]]}
+{"tweet_id": "1472252429207015425", "relevant": 0, "entities": []}
+{"tweet_id": "1702839118059704488", "relevant": 0, "entities": [["IBBR","ORG"]]}
+{"tweet_id": "983231023663239168", "relevant": 1, "entities": [["Abiastategov","ORG"],["WHONigeria","ORG"]]}
+{"tweet_id": "2021243423567577274", "relevant": 1, "entities": [["IFUMSA","ORG"],["NCDC","ORG"],["OAUTHC","FAC"],["Nigeria","LOC"]]}
+{"tweet_id": "1104657147621593088", "relevant": 1, "entities": []}
+{"tweet_id": "1092802469657276418", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1933254507242364969", "relevant": 1, "entities": [["Ondo","LOC"],["Bauchi","LOC"],["NCDC","ORG"],["Sahara Reporters","ORG"]]}
+{"tweet_id": "1630112079762841600", "relevant": 1, "entities": [["Ghana","LOC"]]}
+{"tweet_id": "1469738649730179076", "relevant": 1, "entities": [["Nasarawa government","ORG"],["todayng","ORG"]]}
+{"tweet_id": "1088443868364922881", "relevant": 1, "entities": [["RRT","ORG"],["Plateau state","LOC"]]}
+{"tweet_id": "981666536204242944", "relevant": 1, "entities": []}
+{"tweet_id": "1851659970435059949", "relevant": 0, "entities": [["South Africa","LOC"],["southafrica","LOC"]]}
+{"tweet_id": "2020083641934561461", "relevant": 1, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1654410011534041092", "relevant": 0, "entities": []}
+{"tweet_id": "1096001521026850816", "relevant": 1, "entities": [["cnbcafrica","ORG"],["Nigeria","LOC"],["NCDC","ORG"]]}
+{"tweet_id": "1966996205667561494", "relevant": 0, "entities": [["ECOWAS","ORG"],["Abidjan","LOC"],["Cote d'Ivoire","LOC"],["West Africa Health Organization","ORG"],["WAHO","ORG"]]}
+{"tweet_id": "1761090941736087809", "relevant": 0, "entities": []}
+{"tweet_id": "1429030107210035202", "relevant": 0, "entities": []}
+{"tweet_id": "1069642146624544768", "relevant": 0, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1571498369780191240", "relevant": 1, "entities": [["NCDC","ORG"]]}
+{"tweet_id": "1485226601923104769", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1072257065824018432", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1052676937271967745", "relevant": 0, "entities": [["Nigeria","LOC"]]}
+{"tweet_id": "1100062143213457408", "relevant": 1, "entities": [["Asokoro District Hospital","FAC"]]}
+{"tweet_id": "1494166726568677378", "relevant": 1, "entities": [["Nigeria","LOC"],["UK","LOC"]]}
+{"tweet_id": "1261702538178502658", "relevant": 1, "entities": [["Bauchi","LOC"]]}
+{"tweet_id": "1110653832785285126", "relevant": 0, "entities": [["Adamawa","LOC"],["ICRC_Africa","ORG"]]}
+{"tweet_id": "1407720265908371456", "relevant": 0, "entities": [["Geovax_News","ORG"]]}
+{"tweet_id": "978328031231184897", "relevant": 0, "entities": [["WHO","ORG"]]}
+{"tweet_id": "1333236388272230400", "relevant": 0, "entities": []}
+{"tweet_id": "1270166423504130048", "relevant": 0, "entities": []}
+{"tweet_id": "1084450150255337472", "relevant": 0, "entities": [["Edo govt","ORG"],["NHW","ORG"]]}
+{"tweet_id": "955366475161833472", "relevant": 1, "entities": []}
+{"tweet_id": "1687549730102874112", "relevant": 0, "entities": []}
+{"tweet_id": "1829115649823519097", "relevant": 0, "entities": [["CEPI","ORG"]]}
+{"tweet_id": "2023832190036181133", "relevant": 0, "entities": []}
+{"tweet_id": "1329387432723296257", "relevant": 0, "entities": [["NCDCgov","ORG"],["Nigeria","LOC"]]}
+{"tweet_id": "1039960646681546753", "relevant": 0, "entities": [["NIAIDFunding","ORG"]]}
