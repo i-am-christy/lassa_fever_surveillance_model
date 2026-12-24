@@ -2,6 +2,7 @@ from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from lassa_infer.model import InferenceService
@@ -44,6 +45,11 @@ class Prediction(BaseModel):
 
 class BatchOut(BaseModel):
     results: List[Prediction]
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")
