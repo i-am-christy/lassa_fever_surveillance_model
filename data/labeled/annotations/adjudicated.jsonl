@@ -1,0 +1,72 @@
+{"tweet_id": "1634163257886793728", "relevant": 0, "entities": [["CEPI", "ORG"], ["IAVI", "ORG"], ["Liberia", "LOC"], ["PREVAIL", "ORG"]], "reason": "union"}
+{"tweet_id": "2023639798670365148", "relevant": 1, "entities": [["Borno", "LOC"], ["CJTF", "ORG"], ["DSS", "ORG"], ["EFCC", "ORG"], ["FG", "ORG"], ["INEC", "ORG"], ["Kaduna", "LOC"], ["Kaduna assembly", "ORG"], ["Kano", "LOC"], ["Kogi", "LOC"], ["NBS", "ORG"], ["NCDC", "ORG"], ["NDPC", "ORG"], ["Nigeria", "LOC"], ["Pretoria", "LOC"], ["THECABLE", "ORG"], ["Temu", "ORG"], ["UK", "LOC"], ["US", "LOC"]], "reason": "union: digest names FG, Kaduna assembly, US, CJTF, DSS, Kaduna"}
+{"tweet_id": "1223569443600654336", "relevant": 0, "entities": [["Heathrow", "LOC"], ["London", "LOC"], ["Nigeria", "LOC"]], "reason": "Dangote here is the donor (a person/foundation, ambiguous); Heathrow is a place"}
+{"tweet_id": "1236174974769127424", "relevant": 0, "entities": [["China", "LOC"], ["Connecticut", "LOC"], ["D.R Congo", "LOC"], ["Ebola River", "LOC"], ["Germany", "LOC"], ["Lassa", "LOC"], ["Marburg", "LOC"], ["Nigeria", "LOC"], ["Old Lyme", "LOC"], ["Uganda", "LOC"], ["Wuhan", "LOC"], ["Zika Forest", "LOC"]], "reason": "union: Lassa and Marburg named as towns; disease-name uses are skipped when compiling"}
+{"tweet_id": "1507665120608014336", "relevant": 1, "entities": [["EOC", "ORG"]], "reason": "union"}
+{"tweet_id": "974380059296518144", "relevant": 0, "entities": [["Gaduwa", "LOC"], ["Lassa Fever National EOC", "ORG"], ["NCDC", "ORG"], ["Nat. Reference Lab", "FAC"], ["NigeriaFELTP", "ORG"]], "reason": "union"}
+{"tweet_id": "1131504316370624513", "relevant": 1, "entities": [["FGN", "ORG"], ["FMEnvng", "ORG"], ["Idicare", "ORG"], ["Ondo State", "LOC"], ["Owo", "LOC"], ["South Western Nigeria", "LOC"], ["WHO", "ORG"]], "reason": "outbreak response activity in Owo; longest span South Western Nigeria"}
+{"tweet_id": "1554733835983650816", "relevant": 1, "entities": [], "reason": "main claim is ongoing deaths, same as other vague death claims labelled 1"}
+{"tweet_id": "2039424937803370960", "relevant": 1, "entities": [["APC", "ORG"], ["Abia", "LOC"], ["CBI News TV", "ORG"], ["Dangote Refinery", "ORG"], ["Indonesia", "LOC"], ["London", "LOC"], ["NCDC", "ORG"], ["Nigeria", "LOC"], ["North-west", "LOC"], ["PDP", "ORG"]], "reason": "longest name CBI News TV"}
+{"tweet_id": "1219874474381709313", "relevant": 0, "entities": [["Fmohnigeria", "ORG"], ["NCDCgov", "ORG"]], "reason": "about which agency to tag; outbreak only mentioned in passing"}
+{"tweet_id": "1083402664459886592", "relevant": 0, "entities": [["Irrua Specialist Teaching Hospital", "FAC"], ["Nigeria", "LOC"]], "reason": "union"}
+{"tweet_id": "956446581707943936", "relevant": 0, "entities": [["NHW", "ORG"]], "reason": "union: NHW = Nigeria Health Watch"}
+{"tweet_id": "1043166968084344832", "relevant": 1, "entities": [["Delta", "LOC"], ["NHW", "ORG"]], "reason": "union"}
+{"tweet_id": "1857185430837363133", "relevant": 1, "entities": [], "reason": "about a suspected case awaiting results, like other ruled-out suspected cases labelled 1"}
+{"tweet_id": "2079187061597200667", "relevant": 0, "entities": [["Lassa Lens Initiative", "ORG"], ["Sierra Leone", "LOC"]], "reason": "union"}
+{"tweet_id": "984840232561504256", "relevant": 1, "entities": [["Abia", "LOC"], ["NCDCgov", "ORG"]], "reason": "NCDC response visit with Lassa protocol training and PPE at a hospital"}
+{"tweet_id": "1963978187215630583", "relevant": 0, "entities": [["Abidjan", "LOC"], ["Côte d’Ivoire", "LOC"], ["ECOWAS", "ORG"], ["NCDC", "ORG"], ["NCDCgov", "ORG"], ["Nigeria", "LOC"]], "reason": "union"}
+{"tweet_id": "1861814943429034033", "relevant": 0, "entities": [["Health Fact Check Naija", "ORG"]], "reason": "union"}
+{"tweet_id": "1467878578478067715", "relevant": 0, "entities": [["Chinese gvmt", "ORG"], ["WHO", "ORG"], ["Wuhan", "LOC"]], "reason": "rest overlap: naming history; 'Chinese gvmt' has a government word, so ORG"}
+{"tweet_id": "2024431784537034839", "relevant": 0, "entities": [["Africa", "LOC"], ["FG", "ORG"], ["Nigeria", "LOC"]], "reason": "rest overlap: salary rant; union of entities"}
+{"tweet_id": "2071626299320271045", "relevant": 0, "entities": [["Askira/Uba LGA", "LOC"], ["BORNO", "LOC"], ["Borno", "LOC"], ["Borno State", "LOC"], ["ISWAP", "ORG"], ["Lassa", "LOC"], ["NECO", "ORG"], ["Nigerian Army", "ORG"], ["North-East", "LOC"], ["Operation Hadin Kai", "ORG"]], "reason": "rest overlap: Lassa town abduction, not the disease"}
+{"tweet_id": "1476403666299064320", "relevant": 0, "entities": [["Nigeria", "LOC"], ["The Guardian Nigeria", "ORG"]], "reason": "rest overlap: opinion headline; longest name The Guardian Nigeria"}
+{"tweet_id": "1092848742456324098", "relevant": 1, "entities": [["Edo State", "LOC"], ["Esan North-East", "LOC"], ["Esan West", "LOC"], ["Etsako West LGA", "LOC"], ["WHONigeria", "ORG"]], "reason": "rest overlap: longest name Etsako West LGA"}
+{"tweet_id": "1395808484927606785", "relevant": 0, "entities": [["Ebola river", "LOC"], ["Zika river", "LOC"]], "reason": "rest overlap: list of disease names"}
+{"tweet_id": "1630140727874166785", "relevant": 1, "entities": [["Child Rights International", "ORG"], ["Daily Guide", "ORG"]], "reason": "rest overlap: news digest reports a death; Daily Guide is a paper"}
+{"tweet_id": "1742524509897228758", "relevant": 1, "entities": [["NMCN_Nig", "ORG"], ["nard_nigeria", "ORG"], ["nmanigeria", "ORG"], ["pan_ngr", "ORG"], ["psnimoNg", "ORG"]], "reason": "rest overlap: psnimoNg is an org handle"}
+{"tweet_id": "1091771155961253888", "relevant": 1, "entities": [["Fmohnigeria", "ORG"], ["InStratGHS", "ORG"], ["NCDCgov", "ORG"], ["Ondo", "LOC"], ["Ondo state", "LOC"], ["nighealthwatch", "ORG"]], "reason": "rest overlap: Ondo also named in hashtag"}
+{"tweet_id": "1428045486347403271", "relevant": 0, "entities": [["BARD", "ORG"], ["GOVX", "ORG"], ["IPIX", "ORG"], ["NIH", "ORG"], ["US Army", "ORG"]], "reason": "rest overlap: stock tickers name companies"}
+{"tweet_id": "1499607174674366467", "relevant": 1, "entities": [], "reason": "rest overlap: 'Lassa is claiming lives!' is current activity"}
+{"tweet_id": "1259019631852957698", "relevant": 1, "entities": [], "reason": "rest overlap: 'outbreak in your country right now'"}
+{"tweet_id": "1210834789902667777", "relevant": 1, "entities": [["Ebonyi state", "LOC"], ["Igbeagu", "LOC"], ["Izzi Local Government Area", "LOC"], ["St Vincent Hospital", "FAC"], ["The Nation", "ORG"]], "reason": "rest overlap: hospital FAC, Igbeagu LOC, longest LGA name"}
+{"tweet_id": "1471741303838941186", "relevant": 1, "entities": [["Ekiti State", "LOC"]], "reason": "rest overlap: heightened surveillance is a response"}
+{"tweet_id": "2071600672005411257", "relevant": 0, "entities": [["Askira/Uba Local Government Area", "LOC"], ["BornoPoliceNG", "ORG"], ["Lassa", "LOC"], ["Neconigeria", "ORG"]], "reason": "rest overlap: Lassa town; longest LGA name"}
+{"tweet_id": "2069124941589492226", "relevant": 1, "entities": [["Benue", "LOC"], ["benue", "LOC"], ["nigeria", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1216982003326865408", "relevant": 1, "entities": [["Edo PHEOC", "ORG"], ["NCDCgov", "ORG"], ["University of Benin Teaching Hospital", "FAC"], ["World Health Organisation", "ORG"], ["edostate", "LOC"]], "reason": "rest overlap: Edo PHEOC is the org"}
+{"tweet_id": "1800188220136734778", "relevant": 0, "entities": [["Aethlon", "ORG"], ["Aethlon Medical Inc.", "ORG"], ["Aethlon Medical, Inc.", "ORG"], ["FDA", "ORG"], ["NASDAQ", "ORG"], ["Nasdaq", "ORG"], ["SEC", "ORG"], ["United States Food and Drug Administration", "ORG"]], "reason": "rest overlap: union"}
+{"tweet_id": "1845350680875106612", "relevant": 1, "entities": [["Anambra", "LOC"], ["Bola Ahmed Tinubu University", "ORG"], ["CBN", "ORG"], ["EFCC", "ORG"], ["Edo", "LOC"], ["FG", "ORG"], ["France", "LOC"], ["Kogi", "LOC"], ["NERC", "ORG"], ["Ondo", "LOC"], ["SuperSport", "ORG"], ["THECABLE", "ORG"], ["US", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1653674480756047873", "relevant": 0, "entities": [["Ajaokuta Steel", "ORG"], ["Reps", "ORG"], ["Rivers", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "2022306938332065823", "relevant": 1, "entities": [["Taraba", "LOC"], ["Taraba state", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1105055989571743744", "relevant": 1, "entities": [["Ebonyi state", "LOC"], ["Lux OR", "ORG"], ["MSF", "ORG"], ["MoH", "ORG"], ["Nigeria", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1480096499509911552", "relevant": 0, "entities": [["Guardian Nigeria", "ORG"], ["Nigeria", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1085640208002007045", "relevant": 0, "entities": [["ARISEtv", "ORG"], ["Lassa Fever National Steering Committee", "ORG"]], "reason": "rest overlap: conference; committee is ORG"}
+{"tweet_id": "994846973365751810", "relevant": 1, "entities": [["Nigeria", "LOC"], ["WHOAFRO", "ORG"]], "reason": "rest overlap: union"}
+{"tweet_id": "2066216043903668490", "relevant": 0, "entities": [["BTRP", "ORG"], ["Biological Threat Reduction Program", "ORG"], ["Black & Veatch", "ORG"], ["Chinese government", "ORG"], ["Council on Strategic Risks", "ORG"], ["Russia", "LOC"], ["Russian government", "ORG"], ["Salisbury", "LOC"], ["Soviet Union", "LOC"], ["U.S.", "LOC"], ["U.S. Department of Defense", "ORG"], ["U.S. government", "ORG"], ["Ukraine", "LOC"], ["United States", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1108431376125231104", "relevant": 0, "entities": [["ALIMA", "ORG"], ["FMC Owo", "FAC"], ["NCDC", "ORG"]], "reason": "rest overlap: journal club, not activity"}
+{"tweet_id": "963345438538653696", "relevant": 0, "entities": [["Sunrise 3 FM", "ORG"]], "reason": "rest overlap: longest name Sunrise 3 FM"}
+{"tweet_id": "959339354291363840", "relevant": 1, "entities": [["Cross River", "LOC"]], "reason": "rest overlap: awareness drive in response to outbreak"}
+{"tweet_id": "1218176472378150912", "relevant": 1, "entities": [["Abia State", "LOC"], ["Avonkwu", "LOC"], ["NRCS", "ORG"], ["Olokoro", "LOC"], ["Umuahia South LGA", "LOC"]], "reason": "rest overlap: longest name Umuahia South LGA"}
+{"tweet_id": "969480634426101760", "relevant": 0, "entities": [["GHS", "ORG"], ["Morning Starr", "ORG"]], "reason": "rest overlap: union"}
+{"tweet_id": "1857087907619647646", "relevant": 1, "entities": [["Oyo State", "LOC"], ["Oyo State Assembly", "ORG"], ["Oyo State House of Assembly", "ORG"], ["Oyo State Ministry of Health", "ORG"], ["Saki", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "973819526319091712", "relevant": 0, "entities": [["Federal Medical Centre, Owo", "FAC"], ["Owo", "LOC"]], "reason": "rest overlap: general case-management capacity, no current activity"}
+{"tweet_id": "2071717687101730999", "relevant": 0, "entities": [["Civilian Joint Task Force", "ORG"], ["Daggu", "LOC"], ["Daily Trust", "ORG"], ["Government Day Secondary School", "ORG"], ["ISWAP", "ORG"], ["Lassa", "LOC"], ["NECO", "ORG"]], "reason": "rest overlap: Lassa town abduction"}
+{"tweet_id": "1219886764984283136", "relevant": 1, "entities": [["AKURECITY", "LOC"], ["Akoko South West", "LOC"], ["Akure South", "LOC"], ["Ondo State", "LOC"], ["Ondo Wes LGA", "LOC"], ["Owo", "LOC"]], "reason": "rest overlap: longest name Ondo Wes LGA"}
+{"tweet_id": "1544390725776953345", "relevant": 0, "entities": [["Google", "ORG"]], "reason": "rest overlap: joke"}
+{"tweet_id": "1295346880143151105", "relevant": 0, "entities": [["KGBscience", "ORG"], ["NatureComms", "ORG"], ["sabeti_lab", "ORG"]], "reason": "rest overlap: research"}
+{"tweet_id": "2098940941662875917", "relevant": 0, "entities": [], "reason": "rest overlap: headline listing diseases, no detail"}
+{"tweet_id": "1189258955165437963", "relevant": 0, "entities": [["Nigeria", "LOC"], ["TEPHINET", "ORG"]], "reason": "rest overlap: conference"}
+{"tweet_id": "1572441188745072640", "relevant": 1, "entities": [["Esan South East LGA", "LOC"], ["PHCC", "ORG"], ["WHO", "ORG"]], "reason": "rest overlap: union"}
+{"tweet_id": "969481081845055488", "relevant": 1, "entities": [["Sunrise 3 FM", "ORG"]], "reason": "rest overlap: health service describing its outbreak response"}
+{"tweet_id": "1506588612611260424", "relevant": 0, "entities": [["D4ALF", "ORG"], ["SORMAS_NG", "ORG"]], "reason": "rest overlap: research"}
+{"tweet_id": "2030207853059789119", "relevant": 0, "entities": [["Nigeria", "LOC"], ["nigeria", "LOC"]], "reason": "rest overlap: talk promo"}
+{"tweet_id": "1789988270060744739", "relevant": 1, "entities": [["Rivers", "LOC"], ["Rivers State", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1557135956708311041", "relevant": 1, "entities": [["Bauchi", "LOC"], ["Edo", "LOC"], ["NCDC", "ORG"], ["Nigeria", "LOC"], ["Ondo", "LOC"], ["The Guardian Nigeria", "ORG"]], "reason": "rest overlap: longest name The Guardian Nigeria"}
+{"tweet_id": "1110235217485271042", "relevant": 1, "entities": [["Nigeria", "LOC"], ["acegid_lab", "ORG"]], "reason": "rest overlap: team tackling the current epidemic"}
+{"tweet_id": "1907078018415120398", "relevant": 1, "entities": [["Centre for Disease Control and Prevention", "ORG"], ["NCDC", "ORG"], ["Nigeria", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "953547578104201216", "relevant": 1, "entities": [["Ebonyi", "LOC"], ["vanguardngr.com", "ORG"]], "reason": "rest overlap: longest name vanguardngr.com"}
+{"tweet_id": "1661780609000255494", "relevant": 0, "entities": [["CellReports", "ORG"], ["scrippsresearch", "ORG"]], "reason": "rest overlap: research"}
+{"tweet_id": "1620043172901711872", "relevant": 1, "entities": [["Emergency Operations Centre", "ORG"]], "reason": "rest overlap: EOC is ORG"}
+{"tweet_id": "1912817519422824475", "relevant": 1, "entities": [["NCDC", "ORG"], ["Nigeria", "LOC"]], "reason": "rest overlap: union"}
+{"tweet_id": "1261312141975576576", "relevant": 0, "entities": [["Odenshi", "LOC"]], "reason": "rest overlap: joke"}
+{"tweet_id": "1219602051472248833", "relevant": 0, "entities": [["CEPIvaccines", "ORG"], ["Ecowas_cdc", "ORG"], ["EpiAFRIC", "ORG"], ["NHSX", "ORG"], ["Nigeria", "LOC"], ["WHOAFRO", "ORG"], ["WHONigeria", "ORG"], ["gianthealthevnt", "ORG"]], "reason": "rest overlap: union"}
+{"tweet_id": "1492586027894018052", "relevant": 0, "entities": [], "reason": "rest: bingo-card joke; jokes are 0"}
