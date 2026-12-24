@@ -11,3 +11,4 @@ matplotlib>=3.8
 seaborn>=0.13
 jupyter>=1.0
 vaderSentiment>=3.3   # optional: --sentiment in src/preprocessing/clean_label_lassa.py
+spacy>=3.7            # baseline entity scores in src/training/train_baseline.py (python -m spacy download en_core_web_sm)
