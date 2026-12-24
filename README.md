@@ -168,6 +168,48 @@ The location the API returns today (first spaCy place, else a Nigerian state fro
 
 The models are saved with the installed scikit-learn; `deploy/` pins 1.7.1, so retrain with that version before shipping one.
 
+## Transformer model
+
+[`src/training/train_transformer.py`](src/training/train_transformer.py) fine-tunes one encoder with two heads: a relevance classifier and a BIO entity tagger for `LOC`, `ORG` and `FAC`. Long tweets are split into overlapping 256-token windows (64 shared), so entities late in a long post are not cut off. It trains three XLM-R models for 5 epochs each, picks the best on validation and scores it once on test, with the same metrics as the baseline.
+
+It needs a GPU (about 18 minutes per model on a T4). It runs on Kaggle from this repo with the [Kaggle CLI](https://github.com/Kaggle/kaggle-cli) and an API token in `~/.kaggle/`:
+
+```bash
+python src/preprocessing/prepare_training_data.py
+# once, and again whenever the splits change (private dataset):
+kaggle datasets create -p <folder with train/val/test.jsonl and dataset-metadata.json>
+kaggle datasets version -p <same folder> -m "new splits"
+kaggle kernels push -p src/training --accelerator NvidiaTeslaT4   # uses src/training/kernel-metadata.json
+kaggle kernels status techrookie/lassa-ner-transformer
+kaggle kernels output techrookie/lassa-ner-transformer -p models/transformer
+```
+
+Locally (`--max-train 200 --epochs 1` for a quick check that it runs): `python src/training/train_transformer.py`.
+
+Validation, best epoch:
+
+| Encoder | Relevance F1 | Entity F1 |
+|---|---|---|
+| `xlm-roberta-base` | 0.917 | 0.887 |
+| **`Davlan/afro-xlmr-base`** (chosen) | **0.929** | **0.898** |
+| `cardiffnlp/twitter-xlm-roberta-base` | 0.927 | 0.887 |
+
+Test set (the 2,000-tweet sample), against the baseline:
+
+| | Baseline | AfroXLMR |
+|---|---|---|
+| Relevance accuracy | 0.916 | **0.949** |
+| Relevance precision / recall | 0.916 / 0.870 | **0.943 / 0.929** |
+| Relevance F1 | 0.892 | **0.936** |
+| Relevance ROC AUC | 0.970 | **0.984** |
+| Entity F1, `LOC` | 0.624 | **0.945** |
+| Entity F1, `ORG` | 0.317 | **0.839** |
+| Entity F1, `FAC` | 0.038 | **0.640** |
+| Entity F1, all | 0.448 | **0.885** |
+| Location right on relevant tweets | 77.7% | **96.9%** |
+
+Baseline: TF-IDF + linear SVM for relevance, spaCy `en_core_web_sm` for entities and the API's current location rule. Entity scores are exact span matches. Full numbers are in `reports/transformer_metrics.json`, per-tweet test predictions in `reports/transformer_test_predictions.jsonl`. The model (`models/transformer/model/`, about 560 MB in fp16) is gitignored; download it from the Kaggle kernel output.
+
 Update this README and `deploy/` once the new model is chosen. Until then, the section below describes the current model.
 
 ## Labeling and training (current model)

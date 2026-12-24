@@ -1,0 +1,310 @@
+{
+  "chosen": "Davlan/afro-xlmr-base",
+  "test": {
+    "relevance": {
+      "accuracy": 0.949,
+      "precision": 0.9428208386277002,
+      "recall": 0.9286608260325406,
+      "f1": 0.935687263556116,
+      "roc_auc": 0.9843319970112516,
+      "pr_auc": 0.9790331501068971,
+      "confusion": {
+        "tn": 1156,
+        "fp": 45,
+        "fn": 57,
+        "tp": 742
+      }
+    },
+    "entities": {
+      "LOC": {
+        "precision": 0.9375302663438256,
+        "recall": 0.951819075712881,
+        "f1": 0.9446206391802878,
+        "support": 2034
+      },
+      "ORG": {
+        "precision": 0.7864557587740979,
+        "recall": 0.8993781797625777,
+        "f1": 0.8391350210970464,
+        "support": 1769
+      },
+      "FAC": {
+        "precision": 0.5792682926829268,
+        "recall": 0.7142857142857143,
+        "f1": 0.6397306397306397,
+        "support": 133
+      },
+      "ALL": {
+        "precision": 0.8518344308560677,
+        "recall": 0.9202235772357723,
+        "f1": 0.8847093307278944,
+        "support": 3936
+      }
+    },
+    "location_accuracy_on_relevant": 0.9687108886107635,
+    "score": 0.9101982971420052
+  },
+  "models": {
+    "xlm-roberta-base": {
+      "val": {
+        "relevance": {
+          "accuracy": 0.9310551558752997,
+          "precision": 0.8977272727272727,
+          "recall": 0.9362962962962963,
+          "f1": 0.9166062364031907,
+          "roc_auc": 0.981742568348812,
+          "pr_auc": 0.9752919271609873,
+          "confusion": {
+            "tn": 921,
+            "fp": 72,
+            "fn": 43,
+            "tp": 632
+          }
+        },
+        "entities": {
+          "LOC": {
+            "precision": 0.9344262295081968,
+            "recall": 0.95,
+            "f1": 0.9421487603305784,
+            "support": 1440
+          },
+          "ORG": {
+            "precision": 0.7973856209150327,
+            "recall": 0.8931185944363104,
+            "f1": 0.8425414364640883,
+            "support": 1366
+          },
+          "FAC": {
+            "precision": 0.6565656565656566,
+            "recall": 0.7558139534883721,
+            "f1": 0.7027027027027027,
+            "support": 86
+          },
+          "ALL": {
+            "precision": 0.8577432913029421,
+            "recall": 0.9173582295988935,
+            "f1": 0.8865497076023391,
+            "support": 2892
+          }
+        },
+        "location_accuracy_on_relevant": 0.9703703703703703,
+        "score": 0.9015779720027649
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7379076030771315,
+          "val_relevance_f1": 0.873485868102288,
+          "val_entity_f1": 0.8095161549590097
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.22168013789263377,
+          "val_relevance_f1": 0.9014084507042254,
+          "val_entity_f1": 0.8568544995794786
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.14133557751140538,
+          "val_relevance_f1": 0.9104151493080845,
+          "val_entity_f1": 0.8676518883415435
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.08774517661797207,
+          "val_relevance_f1": 0.9186046511627907,
+          "val_entity_f1": 0.8750412133201451
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.04860434163190167,
+          "val_relevance_f1": 0.9166062364031907,
+          "val_entity_f1": 0.8865497076023391
+        }
+      ],
+      "span_ceiling_val": 0.9895637296834902
+    },
+    "Davlan/afro-xlmr-base": {
+      "val": {
+        "relevance": {
+          "accuracy": 0.9412470023980816,
+          "precision": 0.9103840682788051,
+          "recall": 0.9481481481481482,
+          "f1": 0.9288824383164006,
+          "roc_auc": 0.9846786766625639,
+          "pr_auc": 0.9800044763718478,
+          "confusion": {
+            "tn": 930,
+            "fp": 63,
+            "fn": 35,
+            "tp": 640
+          }
+        },
+        "entities": {
+          "LOC": {
+            "precision": 0.9447476125511596,
+            "recall": 0.9618055555555556,
+            "f1": 0.9532002752924983,
+            "support": 1440
+          },
+          "ORG": {
+            "precision": 0.8136036625245259,
+            "recall": 0.9106881405563689,
+            "f1": 0.8594127806563041,
+            "support": 1366
+          },
+          "FAC": {
+            "precision": 0.5980392156862745,
+            "recall": 0.7093023255813954,
+            "f1": 0.648936170212766,
+            "support": 86
+          },
+          "ALL": {
+            "precision": 0.8685824991927672,
+            "recall": 0.9301521438450899,
+            "f1": 0.8983135748872934,
+            "support": 2892
+          }
+        },
+        "location_accuracy_on_relevant": 0.9748148148148148,
+        "score": 0.913598006601847
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6710104464469818,
+          "val_relevance_f1": 0.9081481481481481,
+          "val_entity_f1": 0.805035506778567
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.19029527708597044,
+          "val_relevance_f1": 0.9117199391171994,
+          "val_entity_f1": 0.8562026982560053
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.11584699146438374,
+          "val_relevance_f1": 0.9179375453885258,
+          "val_entity_f1": 0.8731318498837595
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.06731860721730998,
+          "val_relevance_f1": 0.9226190476190477,
+          "val_entity_f1": 0.8939217318900916
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.03875644307286965,
+          "val_relevance_f1": 0.9288824383164006,
+          "val_entity_f1": 0.8983135748872934
+        }
+      ],
+      "span_ceiling_val": 0.9895637296834902
+    },
+    "cardiffnlp/twitter-xlm-roberta-base": {
+      "val": {
+        "relevance": {
+          "accuracy": 0.9406474820143885,
+          "precision": 0.9222873900293255,
+          "recall": 0.9318518518518518,
+          "f1": 0.9270449521002211,
+          "roc_auc": 0.9832576181418075,
+          "pr_auc": 0.9770602925640649,
+          "confusion": {
+            "tn": 940,
+            "fp": 53,
+            "fn": 46,
+            "tp": 629
+          }
+        },
+        "entities": {
+          "LOC": {
+            "precision": 0.9359236537150648,
+            "recall": 0.9534722222222223,
+            "f1": 0.9446164430684555,
+            "support": 1440
+          },
+          "ORG": {
+            "precision": 0.8035952063914781,
+            "recall": 0.883601756954612,
+            "f1": 0.8417015341701533,
+            "support": 1366
+          },
+          "FAC": {
+            "precision": 0.6595744680851063,
+            "recall": 0.7209302325581395,
+            "f1": 0.6888888888888888,
+            "support": 86
+          },
+          "ALL": {
+            "precision": 0.8625530525628469,
+            "recall": 0.9135546334716459,
+            "f1": 0.8873215785054576,
+            "support": 2892
+          }
+        },
+        "location_accuracy_on_relevant": 0.9748148148148148,
+        "score": 0.9071832653028393
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6659470075106226,
+          "val_relevance_f1": 0.8789893617021277,
+          "val_entity_f1": 0.787158908507223
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.19740754674092256,
+          "val_relevance_f1": 0.9105571847507331,
+          "val_entity_f1": 0.845367733288658
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.1141354044247372,
+          "val_relevance_f1": 0.9146953405017921,
+          "val_entity_f1": 0.8629910861670519
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.06754006228083721,
+          "val_relevance_f1": 0.9292035398230089,
+          "val_entity_f1": 0.8836900613904097
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.034179572390488494,
+          "val_relevance_f1": 0.9270449521002211,
+          "val_entity_f1": 0.8873215785054576
+        }
+      ],
+      "span_ceiling_val": 0.9895637296834902
+    }
+  },
+  "settings": {
+    "models": [
+      "xlm-roberta-base",
+      "Davlan/afro-xlmr-base",
+      "cardiffnlp/twitter-xlm-roberta-base"
+    ],
+    "data": null,
+    "epochs": 5,
+    "batch_size": 32,
+    "lr": 3e-05,
+    "max_len": 256,
+    "stride": 64,
+    "max_train": null,
+    "seed": 42
+  },
+  "tags": [
+    "O",
+    "B-LOC",
+    "I-LOC",
+    "B-ORG",
+    "I-ORG",
+    "B-FAC",
+    "I-FAC"
+  ]
+}
