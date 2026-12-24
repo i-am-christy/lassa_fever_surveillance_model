@@ -1,8 +1,13 @@
 # Lassa Fever Tweet Surveillance
 
-Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and extracts the Nigerian location they mention. A TF-IDF + Random Forest classifier is served through a FastAPI service.
+Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and finds the places, organisations and health facilities they name, mapped to Nigerian states. A fine-tuned AfroXLMR transformer does both jobs in one pass and is served through a FastAPI service on Hugging Face Spaces.
 
-The classifier is being replaced by a model with stronger named-entity recognition (NER). See [Labels for the NER model](#labels-for-the-ner-model) for the labeled data.
+Pipeline: [collect](#collecting-data) → [clean](#cleaning-the-socialdata-tweets) → [label](#labels-for-the-ner-model) 19,565 tweets → [split and baseline](#training-data-and-baseline) → [train the transformer](#transformer-model) → [serve](#api).
+
+| Test set (2,000 tweets) | Relevance F1 | Entity F1 | Location right on relevant tweets |
+|---|---|---|---|
+| Previous model (TF-IDF + Random Forest, spaCy) | 0.677 | 0.448 | 77.7% |
+| **Current model (AfroXLMR-base)** | **0.936** | **0.885** | **96.9%** |
 
 ## Project layout
 
@@ -18,9 +23,12 @@ src/
   training/             model training and evaluation
 notebooks/
   preprocessing.ipynb   raw tweets -> English tweets ready for labeling
-  training.ipynb        EDA, model comparison, exports the model to deploy/
+  training.ipynb        the first TF-IDF model (legacy)
 reports/                evaluation metrics
-deploy/                 FastAPI service, model artifacts, Dockerfile, render.yaml
+deploy/                 FastAPI service, Dockerfile, Hugging Face publish script
+legacy/tfidf/           the previous TF-IDF model, kept for comparison
+tests/                  API checks (pytest)
+models/                 trained models (gitignored)
 ```
 
 ## Data
@@ -166,7 +174,7 @@ Tweets that are copies or near-copies (an exact repeat, or the same first or las
 
 The location the API returns today (first spaCy place, else a Nigerian state from a list) is one of the tweet's labelled places, or correctly empty, for 77.7% of relevant test tweets; the state list alone manages 56.1%. These are the numbers the transformer model has to beat. Most relevance errors are fact sheets with case numbers (predicted relevant) and informal or sarcastic first-hand reports (missed).
 
-The models are saved with the installed scikit-learn; `deploy/` pins 1.7.1, so retrain with that version before shipping one.
+The "deployed model" row is the previous API model, kept in `legacy/tfidf/`.
 
 ## Transformer model
 
@@ -208,48 +216,76 @@ Test set (the 2,000-tweet sample), against the baseline:
 | Entity F1, all | 0.448 | **0.885** |
 | Location right on relevant tweets | 77.7% | **96.9%** |
 
-Baseline: TF-IDF + linear SVM for relevance, spaCy `en_core_web_sm` for entities and the API's current location rule. Entity scores are exact span matches. Full numbers are in `reports/transformer_metrics.json`, per-tweet test predictions in `reports/transformer_test_predictions.jsonl`. The model (`models/transformer/model/`, about 560 MB in fp16) is gitignored; download it from the Kaggle kernel output.
-
-Update this README and `deploy/` once the new model is chosen. Until then, the section below describes the current model.
-
-## Labeling and training (current model)
-
-```bash
-python src/labeling/automatic_labelling.py      # rule-based labels; reports agreement with manual labels
-```
-
-Open `notebooks/training.ipynb` from the `notebooks/` folder and run all cells. It reads `data/labeled/tweets_labeled.csv` and writes `final_model.joblib` and `tfidf_vectorizer.joblib` to `deploy/`.
-
-Current model, 30% held-out test set:
-
-| Model | Accuracy | ROC AUC |
-|---|---|---|
-| Random Forest (deployed) | 0.934 | 0.966 |
-| Logistic Regression | 0.936 | 0.963 |
-| Multinomial Naive Bayes | 0.934 | 0.953 |
-
-If you change the text cleaning in `training.ipynb`, change `preprocess_text` in `deploy/lassa_infer/model.py` to match. The saved vectorizer only works on text cleaned the same way.
+Baseline: TF-IDF + linear SVM for relevance, spaCy `en_core_web_sm` for entities and the API's current location rule. Entity scores are exact span matches. Full numbers are in `reports/transformer_metrics.json`, per-tweet test predictions in `reports/transformer_test_predictions.jsonl`. The model (about 560 MB in fp16) is gitignored. Download it from the Kaggle kernel output into `models/transformer/`, or from the private Hugging Face model repo `AllehellA/lassa-ner-afroxlmr`.
 
 ## API
 
-```bash
-cd deploy
-pip install -r requirements.txt
-python -m nltk.downloader stopwords punkt punkt_tab
-uvicorn app:app --port 8000
+Live: <https://allehella-lassa-fever-api.hf.space> (interactive docs at `/docs`). The free Space sleeps after 48 hours without requests; the first request after that takes about a minute.
+
+| Endpoint | Body |
+|---|---|
+| `GET /health` | |
+| `POST /predict` | `{"tweet": "..."}` |
+| `POST /predict/batch` | `{"tweets": ["...", "..."]}` (up to 64) |
+
+```json
+POST /predict {"tweet": "NCDC confirms 12 new Lassa fever deaths in Bauchi and Ondo; patients treated at FMC Owo"}
+
+{
+  "is_relevant": true,
+  "score": 1.0,
+  "location": "Bauchi",
+  "state": "Bauchi",
+  "states": ["Bauchi", "Ondo"],
+  "entities": [
+    {"text": "NCDC",    "label": "ORG", "start": 0,  "end": 4,  "state": null},
+    {"text": "Bauchi",  "label": "LOC", "start": 43, "end": 49, "state": "Bauchi"},
+    {"text": "Ondo",    "label": "LOC", "start": 54, "end": 58, "state": "Ondo"},
+    {"text": "FMC Owo", "label": "FAC", "start": 80, "end": 87, "state": "Ondo"}
+  ],
+  "text": "NCDC confirms 12 new Lassa fever deaths in Bauchi and Ondo; patients treated at FMC Owo"
+}
 ```
 
-| Endpoint | Body | Response |
-|---|---|---|
-| `GET /health` | | `{"status": "ok"}` |
-| `POST /predict` | `{"tweet": "NCDC confirms 12 Lassa fever deaths in Bauchi"}` | `{"is_relevant": true, "location": "Bauchi"}` |
-| `POST /predict/batch` | `{"tweets": ["...", "..."]}` | `{"results": [{...}, {...}]}` |
+- `is_relevant` is `score >= 0.5` (set `RELEVANCE_THRESHOLD` to change it).
+- `location`, `state` and `states` are filled only for relevant tweets: the first Nigerian place named (else the first place), and the states the places and facilities point to, in order of mention. `entities` are returned for every tweet.
+- States come from [`deploy/lassa_infer/places.py`](deploy/lassa_infer/places.py): the 36 states and FCT, capitals, towns and LGAs common in Lassa reports, and health facilities by name or abbreviation (ISTH → Edo, FMC Owo → Ondo). Names outside Nigeria, or ambiguous ones (Benin, Niger Delta), get no state. Add names there as new ones show up.
+- Offsets point into `text`, the tweet after the same cleaning used in training ([`deploy/lassa_infer/text.py`](deploy/lassa_infer/text.py)).
 
-`location` is set only for relevant tweets. It comes from spaCy NER (GPE/LOC), with a fallback list of Nigerian states.
+### Running it locally
+
+```bash
+mkdir -p deploy/model && cp models/transformer/model/* deploy/model/   # the trained model, see above
+pip install -r deploy/requirements.txt
+cd deploy && uvicorn app:app --port 8000
+```
+
+The model needs about 1.2 GB of memory. On a laptop CPU it handled 300 tweets in about 3.5 minutes (well under a second each, model loading included).
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest tests/   # cleaning matches training, state lookup, and (with
+                                                  # the model in deploy/model/) the API reproduces the
+                                                  # Kaggle test predictions
+```
 
 ### Deploying
 
-- **Docker:** `docker build -t lassa-api deploy && docker run -p 8000:8000 lassa-api`
-- **Render:** `deploy/render.yaml` defines the service (root directory `deploy`, health check `/health`).
+```bash
+huggingface-cli login                  # a write token
+python deploy/publish_hf.py            # model -> private model repo, deploy/ -> Docker Space
+python deploy/publish_hf.py --skip-model   # code changes only
+```
 
-`deploy/requirements.txt` is pinned: scikit-learn must stay at 1.7.1 to load the saved model, and numpy below 2 for spaCy 3.7.
+The Space builds `deploy/Dockerfile` and downloads the model from the private model repo at start, using the `HF_TOKEN` secret and `HF_MODEL_REPO` variable the script sets. Render's free plan (512 MB) is too small for this model, so `render.yaml` was removed. The same image runs anywhere with about 2 GB of memory: `docker build -t lassa-api deploy`, then run it with the model mounted at `/home/user/app/model` or with `HF_MODEL_REPO` and `HF_TOKEN` set.
+
+## Known limitations and next steps
+
+- **"Lassa" as a name.** "My friend Lassa is coming to Lagos" is scored relevant (0.98): the training data has almost no tweets that use Lassa as a person's name. Label a few dozen such tweets and retrain.
+- **Health facilities** are the weakest entity type (F1 0.64, 840 training examples). More facility examples, or a facility list, would help most.
+- **The labels are AI-generated.** Have a person review 100–200 random tweets and fix errors in `data/labeled/annotations/adjudicated.jsonl`, then recompile, re-split and retrain.
+- **Validate against NCDC.** Compare weekly counts of relevant tweets per state with NCDC situation reports, which is the real test of the surveillance signal.
+- **Keep collecting.** Schedule `social_data_scraping.py` so the API sees new tweets, and add a dashboard of relevant tweets per state per week.
+
+## Previous model (legacy)
+
+The first model was TF-IDF + Random Forest trained in `notebooks/training.ipynb` on `data/labeled/tweets_labeled.csv` (1,710 tweets, from twitterapi.io). It reported 0.934 accuracy on a random 30% split, but its vectorizer was fitted before splitting and repeated tweets could fall on both sides, so that number was optimistic: on the new test set it scores 0.785 accuracy and 0.677 F1. Its files and inference code are in `legacy/tfidf/`. `src/labeling/automatic_labelling.py` produced rule-based labels for that set.
