@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: lassa-fever-api
+    runtime: python
+    plan: free
+    rootDir: deploy
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MODEL_DIR
+        value: ./model
+      - key: HF_MODEL_REPO
+        value: AllehellA/lassa-ner-afroxlmr-onnx
+      - key: HF_TOKEN          # a Hugging Face token that can read the model repo; set it in the dashboard
+        sync: false
+      - key: MALLOC_ARENA_MAX  # fewer glibc arenas: keeps memory under the 512 MB free limit
+        value: "2"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"

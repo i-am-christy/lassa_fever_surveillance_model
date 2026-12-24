@@ -2,7 +2,7 @@
 
     pytest tests/
 
-The last test needs the model in deploy/model/ (or MODEL_DIR) and is skipped without it.
+The last test needs the model in models/onnx/ (or MODEL_DIR; see export_onnx.py) and is skipped without it.
 """
 import json
 import os
@@ -20,7 +20,7 @@ from lassa_infer.text import model_text  # noqa: E402
 
 TEST = ROOT / "data" / "processed" / "training" / "test.jsonl"
 PREDICTIONS = ROOT / "reports" / "transformer_test_predictions.jsonl"
-MODEL_DIR = Path(os.getenv("MODEL_DIR", ROOT / "deploy" / "model"))
+MODEL_DIR = Path(os.getenv("MODEL_DIR", ROOT / "models" / "onnx"))
 
 
 def load(path):
@@ -50,21 +50,23 @@ def test_state_of(name, state):
     assert state_of(name) == state
 
 
-@pytest.mark.skipif(not (MODEL_DIR / "weights_fp16.pt").exists() or not TEST.exists(),
-                    reason="model weights or test split not present")
-def test_api_matches_training_run():
-    """Running the API code on the raw test tweets reproduces the predictions made on Kaggle."""
+@pytest.mark.skipif(not (MODEL_DIR / "model.onnx").exists() or not TEST.exists(),
+                    reason="model (models/onnx/) or test split not present")
+def test_api_scores_like_the_trained_model():
+    """The shrunk ONNX model, run through the API code on raw tweets, scores like the
+    full model did on Kaggle and mostly gives the same answers."""
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "src" / "training"))
+    from train_transformer import relevance_metrics, span_prf
     from lassa_infer.model import InferenceService
     service = InferenceService(MODEL_DIR)
     rows = load(TEST)[:300]
     expected = {p["tweet_id"]: p for p in load(PREDICTIONS)}
     out = service.predict_batch([r["text_raw"] for r in rows])
-    same_label = same_spans = 0
     for r, o in zip(rows, out):
-        e = expected[r["tweet_id"]]
         assert o["text"] == r["text"]
-        assert abs(o["score"] - e["prob"]) < 0.02          # fp16 weights on GPU vs fp32 on CPU
-        same_label += o["is_relevant"] == (e["prob"] >= 0.5)
-        same_spans += [[x["start"], x["end"], x["label"]] for x in o["entities"]] == e["pred"]
-    assert same_label / len(rows) >= 0.99
-    assert same_spans / len(rows) >= 0.98
+    rel = relevance_metrics(np.array([r["relevant"] for r in rows]), np.array([o["score"] for o in out]))
+    ent = span_prf([r["entities"] for r in rows], [[[e["start"], e["end"], e["label"]] for e in o["entities"]] for o in out])
+    assert rel["f1"] >= 0.90 and ent["ALL"]["f1"] >= 0.84
+    same = sum(o["is_relevant"] == (expected[r["tweet_id"]]["prob"] >= 0.5) for r, o in zip(rows, out))
+    assert same / len(rows) >= 0.97

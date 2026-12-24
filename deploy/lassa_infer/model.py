@@ -1,51 +1,37 @@
-"""Load the fine-tuned transformer and run it on raw tweets.
+"""Run the Lassa fever model on raw tweets.
 
-The model (trained by src/training/train_transformer.py) is one XLM-R encoder with a
-relevance head and a BIO entity head. This file rebuilds that network from the saved
-config, so no internet access is needed at run time. Long tweets are split into the same
-overlapping windows used in training.
+The model (trained by src/training/train_transformer.py, shrunk and exported by
+src/training/export_onnx.py) is one XLM-R encoder with a relevance head and a BIO entity
+head, stored as int8 ONNX. It runs on onnxruntime with the `tokenizers` library, so the
+API needs neither PyTorch nor transformers and fits in 512 MB. Long tweets are split
+into the same overlapping windows used in training.
 
 Model files (MODEL_DIR, default ./model):
-    config.json, tokenizer.json, tokenizer_config.json, labels.json, weights_fp16.pt
-If MODEL_DIR has no weights and HF_MODEL_REPO is set, they are downloaded from the
-Hugging Face Hub first (HF_TOKEN for a private repo).
+    model.onnx, model.onnx.data (the weights), tokenizer.json, labels.json
+If MODEL_DIR has no model.onnx and HF_MODEL_REPO is set, the files are downloaded from
+the Hugging Face Hub first (HF_TOKEN for a private repo).
 """
 import json
 import os
 from pathlib import Path
 
-import torch
-from torch import nn
-from transformers import AutoConfig, AutoModel, AutoTokenizer
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
 
 from .places import state_of
 from .text import model_text
 
 THRESHOLD = float(os.getenv("RELEVANCE_THRESHOLD", "0.5"))
-
-
-class RelevanceAndEntities(nn.Module):
-    """Same layout as in train_transformer.py, so the saved state dict loads as is."""
-
-    def __init__(self, config, n_tags):
-        super().__init__()
-        self.encoder = AutoModel.from_config(config, add_pooling_layer=False)
-        h = config.hidden_size
-        self.dropout = nn.Dropout(0.1)
-        self.relevance = nn.Linear(h, 2)
-        self.entities = nn.Linear(h, n_tags)
-
-    def forward(self, ids, am):
-        x = self.encoder(input_ids=ids, attention_mask=am).last_hidden_state
-        return self.relevance(x[:, 0]), self.entities(x)
+FILES = ["model.onnx", "model.onnx.data", "tokenizer.json", "labels.json"]
 
 
 def _fetch(model_dir: Path):
     repo = os.getenv("HF_MODEL_REPO")
-    if (model_dir / "weights_fp16.pt").exists() or not repo:
+    if (model_dir / "model.onnx").exists() or not repo:
         return
     from huggingface_hub import snapshot_download
-    snapshot_download(repo, local_dir=model_dir, token=os.getenv("HF_TOKEN"))
+    snapshot_download(repo, local_dir=model_dir, token=os.getenv("HF_TOKEN"), allow_patterns=FILES)
 
 
 class InferenceService:
@@ -55,40 +41,50 @@ class InferenceService:
         meta = json.loads((model_dir / "labels.json").read_text())
         self.tags, self.max_len, self.stride = meta["tags"], meta["max_len"], meta["stride"]
         self.base_model = meta["base_model"]
-        self.tok = AutoTokenizer.from_pretrained(model_dir)
-        config = AutoConfig.from_pretrained(model_dir)
-        self.model = RelevanceAndEntities(config, len(self.tags))
-        state = torch.load(model_dir / "weights_fp16.pt", map_location="cpu")
-        # The training run saved the encoder with its pooling layer; the heads do not use it
-        state = {k: v.float() for k, v in state.items() if ".pooler." not in k}
-        self.model.load_state_dict(state)
-        self.model.eval()
-        torch.set_num_threads(int(os.getenv("TORCH_THREADS", os.cpu_count() or 1)))
+        self.tok = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
+        self.tok.no_padding()
+        self.tok.enable_truncation(max_length=self.max_len, stride=self.stride)
+        self.pad_id = self.tok.token_to_id("<pad>")
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = int(os.getenv("ORT_THREADS", "0"))  # 0 = all cores
+        opts.enable_mem_pattern = False   # lower peak memory with varying lengths
+        if meta.get("weights") == "fp16":
+            # Weights are stored in fp16 and cast to fp32 per layer as it runs. Constant
+            # folding would cast them all up front and double the memory, so it is off.
+            opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+            opts.execution_order = ort.ExecutionOrder.PRIORITY_BASED   # cast each weight when it is needed
+            opts.enable_cpu_mem_arena = False   # give each cast-up weight back once it has been used
+        self.session = ort.InferenceSession(str(model_dir / "model.onnx"), opts,
+                                            providers=["CPUExecutionProvider"])
 
-    @torch.no_grad()
-    def predict_batch(self, tweets, batch_size=16):
+    def _windows(self, texts):
+        """(token ids, offsets, tweet index) per window, like the training tokenizer."""
+        out = []
+        for i, enc in enumerate(self.tok.encode_batch(texts)):
+            for e in [enc] + list(enc.overflowing):
+                out.append((e.ids, e.offsets, i))
+        return out
+
+    def predict_batch(self, tweets, batch_size=int(os.getenv("BATCH_SIZE", "4"))):
         texts = [model_text(t) for t in tweets]
-        enc = self.tok(texts, truncation=True, max_length=self.max_len, stride=self.stride,
-                       return_overflowing_tokens=True, return_offsets_mapping=True)
-        windows = list(zip(enc["input_ids"], enc["offset_mapping"], enc["overflow_to_sample_mapping"]))
+        windows = self._windows(texts)
         prob = [None] * len(texts)
         best = [dict() for _ in texts]   # per tweet: token offsets -> (margin from window edge, tag)
         for i in range(0, len(windows), batch_size):
             chunk = windows[i:i + batch_size]
             n = max(len(ids) for ids, _, _ in chunk)
-            ids = torch.full((len(chunk), n), self.tok.pad_token_id)
-            am = torch.zeros((len(chunk), n), dtype=torch.long)
+            ids = np.full((len(chunk), n), self.pad_id, dtype=np.int64)
+            am = np.zeros((len(chunk), n), dtype=np.int64)
             for j, (w, _, _) in enumerate(chunk):
-                ids[j, :len(w)] = torch.tensor(w)
+                ids[j, :len(w)] = w
                 am[j, :len(w)] = 1
-            rel, ent = self.model(ids, am)
-            p = torch.softmax(rel, -1)[:, 1].tolist()
+            rel, ent = self.session.run(None, {"input_ids": ids, "attention_mask": am})
+            rel = np.exp(rel - rel.max(-1, keepdims=True))
+            p = (rel[:, 1] / rel.sum(-1)).tolist()
             for (w, offsets, s), pw, tags in zip(chunk, p, ent.argmax(-1).tolist()):
                 if prob[s] is None:
                     prob[s] = pw
                 real = [k for k, (a, b) in enumerate(offsets) if a != b]
-                if not real:
-                    continue
                 for k in real:
                     margin = min(k - real[0], real[-1] - k)
                     key = tuple(offsets[k])
@@ -120,7 +116,7 @@ class InferenceService:
         return out
 
     def _result(self, text, prob, best):
-        prob = 0.0 if prob is None else prob      # empty text after cleaning
+        prob = 0.0 if prob is None else float(prob)   # empty text after cleaning
         entities = [{"text": text[s:e], "label": lab, "start": s, "end": e,
                      "state": state_of(text[s:e]) if lab in ("LOC", "FAC") else None}
                     for s, e, lab in self._spans(text, best)]

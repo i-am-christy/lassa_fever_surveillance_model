@@ -1,6 +1,6 @@
 # Lassa Fever Tweet Surveillance
 
-Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and finds the places, organisations and health facilities they name, mapped to Nigerian states. A fine-tuned AfroXLMR transformer does both jobs in one pass and is served through a FastAPI service on Hugging Face Spaces.
+Detects tweets that report Lassa fever activity (cases, deaths, outbreaks, response) and finds the places, organisations and health facilities they name, mapped to Nigerian states. A fine-tuned AfroXLMR transformer does both jobs in one pass; shrunk to 204 MB (ONNX, fp16) it runs in a FastAPI service on Render's free plan.
 
 Pipeline: [collect](#collecting-data) → [clean](#cleaning-the-socialdata-tweets) → [label](#labels-for-the-ner-model) 19,565 tweets → [split and baseline](#training-data-and-baseline) → [train the transformer](#transformer-model) → [serve](#api).
 
@@ -218,9 +218,29 @@ Test set (the 2,000-tweet sample), against the baseline:
 
 Baseline: TF-IDF + linear SVM for relevance, spaCy `en_core_web_sm` for entities and the API's current location rule. Entity scores are exact span matches. Full numbers are in `reports/transformer_metrics.json`, per-tweet test predictions in `reports/transformer_test_predictions.jsonl`. The model (about 560 MB in fp16) is gitignored. Download it from the Kaggle kernel output into `models/transformer/`, or from the private Hugging Face model repo `AllehellA/lassa-ner-afroxlmr`.
 
+### Shrinking it for a free server
+
+```bash
+python src/training/export_onnx.py                                          # models/onnx/, the model the API serves
+python src/training/export_onnx.py --vocab-from train --out models/onnx_train  # honest test score
+```
+
+[`export_onnx.py`](src/training/export_onnx.py) keeps only the word pieces our tweets use (27,520 of 250,002; the embedding table is 70% of the weights and the full tokenizer alone takes 210 MB of memory), exports to ONNX and stores the weights in fp16, cast to fp32 one at a time as they are used. The API then needs `onnxruntime` and `tokenizers` instead of PyTorch. With the vocabulary taken from the training split only, on the full test set:
+
+| Test set | Full model (556 MB) | Shrunk (204 MB) |
+|---|---|---|
+| Relevance F1 | 0.936 | 0.936 |
+| Relevance accuracy | 0.949 | 0.950 |
+| ROC AUC | 0.984 | 0.980 |
+| Entity F1, all | 0.885 | 0.880 |
+| LOC / ORG / FAC F1 | 0.945 / 0.839 / 0.640 | 0.942 / 0.832 / 0.629 |
+| Location right on relevant tweets | 96.9% | 96.7% |
+
+int8 quantization was tried and dropped: it kept relevance but cut entity F1 to 0.56–0.74 whatever the settings. The API process peaks at about 400 MB (idle about 300 MB), measured with batches of the 64 longest test tweets.
+
 ## API
 
-Live: <https://allehella-lassa-fever-api.hf.space> (interactive docs at `/docs`). The free Space sleeps after 48 hours without requests; the first request after that takes about a minute.
+Hosted on Render's free plan (see [Deploying](#deploying)); interactive docs at `/docs`. A free service sleeps after 15 minutes without requests, and the first request after that takes about a minute while it starts and loads the model. The free plan has a fraction of a CPU, so expect it to be several times slower than on a laptop CPU, where a tweet takes about 0.2 s.
 
 | Endpoint | Body |
 |---|---|
@@ -255,28 +275,30 @@ POST /predict {"tweet": "NCDC confirms 12 new Lassa fever deaths in Bauchi and O
 ### Running it locally
 
 ```bash
-mkdir -p deploy/model && cp models/transformer/model/* deploy/model/   # the trained model, see above
 pip install -r deploy/requirements.txt
-cd deploy && uvicorn app:app --port 8000
+cd deploy && MODEL_DIR=../models/onnx uvicorn app:app --port 8000   # the shrunk model, see above
+# or, without a local model: HF_MODEL_REPO=AllehellA/lassa-ner-afroxlmr-onnx HF_TOKEN=... uvicorn app:app
 ```
 
-The model needs about 1.2 GB of memory. On a laptop CPU it handled 300 tweets in about 3.5 minutes (well under a second each, model loading included).
 
 ```bash
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest tests/   # cleaning matches training, state lookup, and (with
-                                                  # the model in deploy/model/) the API reproduces the
-                                                  # Kaggle test predictions
+                                                  # models/onnx/) the API scores like the trained model
+                                                  # and agrees with the Kaggle predictions
 ```
 
 ### Deploying
 
+The model is not in git. It lives in a private Hugging Face repo, and the server downloads it when it starts:
+
 ```bash
-huggingface-cli login                  # a write token
-python deploy/publish_hf.py            # model -> private model repo, deploy/ -> Docker Space
-python deploy/publish_hf.py --skip-model   # code changes only
+huggingface-cli login                 # a write token
+python deploy/publish_hf.py           # models/onnx/ -> AllehellA/lassa-ner-afroxlmr-onnx (private)
 ```
 
-The Space builds `deploy/Dockerfile` and downloads the model from the private model repo at start, using the `HF_TOKEN` secret and `HF_MODEL_REPO` variable the script sets. Render's free plan (512 MB) is too small for this model, so `render.yaml` was removed. The same image runs anywhere with about 2 GB of memory: `docker build -t lassa-api deploy`, then run it with the model mounted at `/home/user/app/model` or with `HF_MODEL_REPO` and `HF_TOKEN` set.
+[`deploy/render.yaml`](deploy/render.yaml) defines the Render service (free plan, root directory `deploy`, health check `/health`). In the Render dashboard: **New → Blueprint**, pick this repository, and set `HF_TOKEN` to a Hugging Face token that can read the model repo when asked. Each push to the default branch redeploys.
+
+The same code runs anywhere with 512 MB of memory or more: `docker build -t lassa-api deploy`, then `docker run -p 8000:8000 -e HF_MODEL_REPO=AllehellA/lassa-ner-afroxlmr-onnx -e HF_TOKEN=... lassa-api`. Hugging Face Docker Spaces now need a paid plan, so they are not used.
 
 ## Known limitations and next steps
 

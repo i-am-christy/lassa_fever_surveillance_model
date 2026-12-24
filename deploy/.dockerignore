@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 Dockerfile
 .dockerignore
-*.kaggle-partial
-SPACE_README.md
+render.yaml
 publish_hf.py
-model/*.kaggle-partial
+model/
