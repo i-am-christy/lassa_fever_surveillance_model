@@ -240,7 +240,7 @@ int8 quantization was tried and dropped: it kept relevance but cut entity F1 to 
 
 ## API
 
-Hosted on Render's free plan (see [Deploying](#deploying)); interactive docs at `/docs`. A free service sleeps after 15 minutes without requests, and the first request after that takes about a minute while it starts and loads the model. The free plan has a fraction of a CPU, so expect it to be several times slower than on a laptop CPU, where a tweet takes about 0.2 s.
+Live: <https://lassa-fever-api.onrender.com> (interactive docs at [`/docs`](https://lassa-fever-api.onrender.com/docs)), on Render's free plan (see [Deploying](#deploying)). It sleeps after 15 minutes without requests; the first request after that takes about a minute while it starts and loads the model. The free plan has a fraction of a CPU: a single tweet takes about 6.5 s there (0.2 s on a laptop CPU), and `/predict/batch` is faster per tweet (2 tweets in about 9 s), so send tweets in batches.
 
 | Endpoint | Body |
 |---|---|
