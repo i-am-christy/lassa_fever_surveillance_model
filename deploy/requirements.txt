@@ -1,8 +1,8 @@
-fastapi==0.115.6
-uvicorn==0.32.1
-joblib==1.4.2
-numpy==1.26.4
-scikit-learn==1.7.1
-nltk==3.9.1
-spacy==3.7.5
-en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
+transformers==4.48.3
+tokenizers==0.21.0
+huggingface_hub==0.28.1
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7

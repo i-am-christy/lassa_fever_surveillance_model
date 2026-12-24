@@ -1,58 +1,63 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from typing import List
-import os
+from typing import List, Optional
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
 from lassa_infer.model import InferenceService
-import numpy as np
 
-ARTIFACTS_DIR = os.getenv("ARTIFACTS_DIR", ".")
-service = InferenceService(artifacts_dir=ARTIFACTS_DIR)
+service = InferenceService()
 
-app = FastAPI(title="Lassa Fever Tweet Surveillance API", version="1.0.0")
+app = FastAPI(title="Lassa Fever Tweet Surveillance API", version="2.0.0",
+              description="Is a tweet about actual Lassa fever activity, and where? "
+                          f"Model: {service.base_model}, fine-tuned on 19,565 labeled tweets.")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-# Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # allow all domains
-    allow_credentials=True,
-    allow_methods=["*"],  # allow all HTTP methods
-    allow_headers=["*"],  # allow all headers
-)
+MAX_BATCH = 64
+
 
 class TweetIn(BaseModel):
     tweet: str
 
-class BatchIn(BaseModel):
-    tweets: List[str]
 
-def to_python(obj):
-    """Helper to convert numpy types to Python native types."""
-    if isinstance(obj, (np.generic,)):  
-        return obj.item()
-    return obj
+class BatchIn(BaseModel):
+    tweets: List[str] = Field(..., max_length=MAX_BATCH)
+
+
+class Entity(BaseModel):
+    text: str
+    label: str = Field(description="LOC (place), ORG (organisation) or FAC (health facility)")
+    start: int = Field(description="character offset in `text` of the prediction")
+    end: int
+    state: Optional[str] = Field(description="Nigerian state the place or facility is in, if known")
+
+
+class Prediction(BaseModel):
+    is_relevant: bool = Field(description="reports or responds to actual Lassa fever activity")
+    score: float = Field(description="probability that the tweet is relevant")
+    location: Optional[str] = Field(description="first Nigerian place named (else first place); null if not relevant")
+    state: Optional[str] = Field(description="first Nigerian state the tweet points to; null if not relevant")
+    states: List[str]
+    entities: List[Entity] = Field(description="places, organisations and health facilities, relevant or not")
+    text: str = Field(description="the tweet after cleaning; entity offsets point into it")
+
+
+class BatchOut(BaseModel):
+    results: List[Prediction]
+
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "model": service.base_model}
 
-@app.post("/predict")
+
+@app.post("/predict", response_model=Prediction)
 def predict(body: TweetIn):
-    """Predict relevance, and if relevant extract a location."""
-    result = service.predict(body.tweet)
-    return {
-        "is_relevant": bool(to_python(result["is_relevant"])),
-        "location": str(to_python(result["location"])) if result.get("location") else None
-    }
+    return service.predict(body.tweet)
 
-@app.post("/predict/batch")
+
+@app.post("/predict/batch", response_model=BatchOut)
 def predict_batch(body: BatchIn):
-    """Batch version of /predict; returns a list aligned with input order."""
-    outputs = []
-    for t in body.tweets:
-        r = service.predict(t)
-        outputs.append({
-            "is_relevant": bool(to_python(r["is_relevant"])),
-            "location": str(to_python(r["location"])) if r.get("location") else None
-        })
-    return {"results": outputs}
+    if not body.tweets:
+        raise HTTPException(422, "tweets is empty")
+    return {"results": service.predict_batch(body.tweets)}

@@ -2,7 +2,7 @@
 """Retrain and evaluate the TF-IDF baseline on the new labels.
 
 Relevance: TF-IDF + classic classifiers, using the API's own preprocessing
-(deploy/lassa_infer/model.py:preprocess_text) on the tweet as posted. The vectorizer is
+(legacy/tfidf/inference.py:preprocess_text) on the tweet as posted. The vectorizer is
 fitted on the training split only. Models are compared on the validation split; the
 chosen one is then scored once on the test split (the 2,000-tweet sample).
 
@@ -33,13 +33,13 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "deploy"))
-from lassa_infer.model import naive_location_extract, preprocess_text  # noqa: E402
+sys.path.insert(0, str(ROOT / "legacy" / "tfidf"))
+from inference import naive_location_extract, preprocess_text  # noqa: E402
 
 DATA = ROOT / "data" / "processed" / "training"
 MODELS = ROOT / "models" / "baseline"
 REPORT = ROOT / "reports" / "baseline_metrics.json"
-DEPLOYED = ROOT / "deploy"
+DEPLOYED = ROOT / "legacy" / "tfidf"  # the model the API served before the transformer
 SEED = 42
 
 VECTORIZERS = {
