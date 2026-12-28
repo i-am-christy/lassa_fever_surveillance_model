@@ -21,10 +21,11 @@ src/
   preprocessing/        text cleaning; clean + describe the SocialData tweets; train/val/test splits
   labeling/             rule-based weak labels; annotation pool and compiler
   training/             model training and evaluation
+  reporting/            figures for the report
 notebooks/
   preprocessing.ipynb   raw tweets -> English tweets ready for labeling
   training.ipynb        the first TF-IDF model (legacy)
-reports/                evaluation metrics
+reports/                evaluation metrics; figures/ holds the report charts
 deploy/                 FastAPI service, Dockerfile, Hugging Face publish script
 legacy/tfidf/           the previous TF-IDF model, kept for comparison
 tests/                  API checks (pytest)
@@ -237,6 +238,26 @@ python src/training/export_onnx.py --vocab-from train --out models/onnx_train  #
 | Location right on relevant tweets | 96.9% | 96.7% |
 
 int8 quantization was tried and dropped: it kept relevance but cut entity F1 to 0.56–0.74 whatever the settings. The API process peaks at about 400 MB (idle about 300 MB), measured with batches of the 64 longest test tweets.
+
+### Figures
+
+```bash
+python src/reporting/make_figures.py   # reports/figures/*.png, 300 dpi
+```
+
+Drawn from the saved metrics, so they update after retraining. The ROC and precision-recall curves for the TF-IDF models also need `models/baseline/` (from `train_baseline.py`) and `legacy/tfidf/`.
+
+| Figure | Shows |
+|---|---|
+| `00_summary_before_after` | Previous tool vs AfroXLMR on the headline measures |
+| `01_pipeline` | The steps from collection to deployment |
+| `02_dataset` | Tweets per split and year, labelled entity spans |
+| `03_baseline_sweep` | The 8 TF-IDF models on validation |
+| `04_transformer_training`, `05_transformer_candidates` | The 3 transformers: training curves and validation scores |
+| `06_relevance_comparison`, `07_confusion_matrices`, `08_roc_pr_curves` | Relevance on the test set |
+| `09_score_distribution` | AfroXLMR scores by true label, where the errors fall |
+| `10_entity_scores`, `11_location_accuracy` | Entities and locations on the test set |
+| `12_shrunk_model` | Full vs shrunk model, size and memory |
 
 ## API
 
